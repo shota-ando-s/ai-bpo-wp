@@ -13,3 +13,15 @@ python3 ops/tools/weekly_data.py kantan /tmp/siteops-data 2026-09-01 && python3 
 ```
 
 - 記録: `ops/records/`（形式は MANUAL.md 7章）。
+
+## 定期実行（この Mac のスケジュール済みタスク）
+
+Claude アプリの「Scheduled」で動く。アプリが開いていて Mac が起きているときだけ走り、閉じていた間の分は次に開いたときに走る。プロンプトは `~/.claude/scheduled-tasks/<ID>/SKILL.md`。
+
+| ID | いつ | 内容 |
+|---|---|---|
+| `kantan-siteops-daily` | 毎朝 7:18 ごろ | 日次チェック → `records/daily-log.md` に追記・コミット |
+| `kantan-siteops-weekly` | 月曜 9:22 ごろ | 週次レビュー → `records/YYYY-MM-DD-weekly.md` |
+| `kantan-siteops-monthly` | 毎月1日 10:17 ごろ | 月次レビュー → `records/YYYY-MM-DD-analysis-report.md` |
+
+どれも観測と記録だけで、投稿・デプロイ・push はしない（記録はローカルにコミットされ、次の `deploy.sh` で一緒に push される）。
