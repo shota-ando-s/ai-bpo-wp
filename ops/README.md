@@ -5,6 +5,7 @@
 - サイト名: `kantan`、URL: `https://kantan-ai.jp`（`/sitemap.xml` は `/sitemap_index.xml` へ301。ツールは転送を追うのでそのままでよい）
 - 設定と鍵は**リポジトリの外**: `~/.config/siteops/env`（`SITEOPS_SITES`・`GA4_PROPERTY_IDS` など）と `~/.config/siteops/sa.json`（サービスアカウントの鍵）。`siteops_google.py` が環境変数に無い値をここから読む。鍵はチャット・記録・コミットに出さない。
 - ops/ はサーバーの `~/repos/ai-bpo-wp/` に pull されるが、wp-content へは symlink されていないので公開されない。デプロイ（`deploy.sh`）を起動するものでもない。
+- Bing Webmaster Tools: `~/.config/siteops/env` の `BING_API_KEY`（Bing の「設定 → API アクセス」で発行）。未設定なら日次チェックは「Bing: not connected」と出すだけ。検索ワードとページは `python3 ops/tools/siteops_bing.py kantan https://kantan-ai.jp 14`。流入の大半が Bing なので、検索ワードは Search Console より Bing が主。
 - 実行例:
 
 ```bash

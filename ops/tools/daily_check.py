@@ -61,3 +61,10 @@ for s in sm.get("sitemap", []):
 g = ga4_report(site, {"dateRanges": [{"startDate": "10daysAgo", "endDate": "today"}], "dimensions": [{"name": "date"}],
                       "metrics": [{"name": "sessions"}, {"name": "screenPageViews"}], "orderBys": [{"dimension": {"dimensionName": "date"}}]})
 print("    GA4 sessions/pageviews:", [(d[0][4:], int(m[0]), int(m[1])) for d, m in ga4_rows(g)] if "error" not in g else g)
+# Bing Webmaster Tools (optional: skipped with a note when BING_API_KEY is not set)
+if os.environ.get("BING_API_KEY"):
+    import siteops_bing
+    bt = siteops_bing.traffic(siteops_bing.site_url(site, base))
+    print("    Bing clicks/impressions:", [(str(d)[5:], c, i) for d, c, i in bt[-8:]] if isinstance(bt, list) else ("!! %s" % bt))
+else:
+    print("    Bing: not connected (BING_API_KEY not set)")
