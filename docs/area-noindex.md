@@ -10,8 +10,13 @@
 
 1. ブランチ `area-noindex` を `main` に取り込む
 2. `./deploy.sh`（**「投稿して」は使わない**。未投稿の東京都の多摩・島しょ39ページも一緒に公開されてしまう）
-3. ページのキャッシュを消す: `ssh sakura "cd ~/www/aibpo && wp fastest-cache clear all"`
-4. サイトマップのキャッシュを消す: 管理画面の Rank Math → サイトマップ設定で「サイトマップごとのリンク数」を1つ変えて保存する
+3. ページのキャッシュは消さなくてよい（2026-12-24 時点で、サーバーにページキャッシュのプラグインは入っていない）。あとで入れたときは、ここでそのキャッシュを消す
+4. サイトマップのキャッシュを消す（Rank Math の設定は変わらない。次に開いたときに作り直される）:
+
+   ```bash
+   ssh sakura "cd ~/www/aibpo && wp eval '\\RankMath\\Sitemap\\Cache::invalidate_storage();'"
+   ```
+
 5. 確かめる
    - `https://kantan-ai.jp/area/nara/ando/` の robots が `noindex, follow`
    - `https://kantan-ai.jp/area/nara/` と `https://kantan-ai.jp/` は `index, follow` のまま
