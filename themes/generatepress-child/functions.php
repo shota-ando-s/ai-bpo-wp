@@ -7,6 +7,9 @@
  */
 define( 'HIKITSUGI_LP_CF7_ID', 1092 );
 
+// 独自の情報が少ない地域ページを検索に出さない（対象は inc/area-noindex.txt）
+require_once __DIR__ . '/inc/area-noindex.php';
+
 // ページビューカウンター（記事閲覧時にカウントアップ）
 add_action( 'wp_head', function () {
 	if ( ! is_single() ) return;
