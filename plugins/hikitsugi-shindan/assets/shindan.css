@@ -279,3 +279,24 @@
 	text-align: center;
 	margin-top: 2em;
 }
+
+.hs-form .hs-button:disabled {
+	opacity: .6;
+	cursor: wait;
+}
+
+.hs-load-error {
+	margin-top: .8em;
+	padding: .8em 1em;
+	border: 1px solid #e0b4b4;
+	border-radius: 8px;
+	background: #fff6f6;
+}
+
+.hs-load-error[hidden] {
+	display: none;
+}
+
+.hs-load-error p {
+	margin: 0 0 .6em;
+}

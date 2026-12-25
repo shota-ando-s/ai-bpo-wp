@@ -4,11 +4,15 @@
 使い方:
     python3 scripts/build_shindan_data.py
 
-出力: plugins/hikitsugi-shindan/data/subsidies.json
+出力（plugins/hikitsugi-shindan/data/）:
+    subsidies.json      全国分をまとめたもの（確認・テスト用。ページでは読まない）
+    index.json          都道府県の一覧。診断ページに埋め込む
+    pref/<県>.json      その県の市区町村と、使える制度（国の制度を含む）。県を選んだときに読む
 """
 
 import datetime
 import glob
+import hashlib
 import json
 import os
 import sys
@@ -18,6 +22,8 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "data", "subsidies")
 OUT = os.path.join(ROOT, "plugins", "hikitsugi-shindan", "data", "subsidies.json")
+OUT_INDEX = os.path.join(os.path.dirname(OUT), "index.json")
+OUT_PREF = os.path.join(os.path.dirname(OUT), "pref")
 
 REQUIRED = ["id", "name", "org", "area", "targets", "period", "url", "checked", "confidence"]
 TARGET_KEYS = {"efficiency", "consulting", "training"}
@@ -32,6 +38,37 @@ def to_jsonable(v):
     if isinstance(v, list):
         return [to_jsonable(x) for x in v]
     return v
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def write_split(data):
+    """都道府県ごとのファイルと、その一覧を書き出す。
+
+    制度の並びは subsidies.json と同じにする。補助額が同じ制度は並び順でおすすめが決まるので、
+    国の制度を別のファイルに分けると診断結果が変わる。
+    """
+    os.makedirs(OUT_PREF, exist_ok=True)
+    prefs = []
+    for pref in data["areas"]:
+        code = pref["code"]
+        text = dump({
+            "cities": pref["cities"],
+            "subsidies": [s for s in data["subsidies"]
+                          if s["area"] in ("national", code) or s["area"].startswith(code + "/")],
+        })
+        with open(os.path.join(OUT_PREF, f"{code}.json"), "w", encoding="utf-8") as f:
+            f.write(text)
+        # v は中身から作る。中身が変わったときだけ、ブラウザに読み直させる
+        prefs.append({"code": code, "name": pref["name"], "v": hashlib.sha256(text.encode()).hexdigest()[:10]})
+    keep = {f"{p['code']}.json" for p in prefs}
+    for path in glob.glob(os.path.join(OUT_PREF, "*.json")):
+        if os.path.basename(path) not in keep:
+            os.remove(path)
+    with open(OUT_INDEX, "w", encoding="utf-8") as f:
+        f.write(dump({"generated": data["generated"], "areas": prefs}))
 
 
 def main():
@@ -84,7 +121,8 @@ def main():
         "subsidies": subsidies,
     }
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(dump(data))
+    write_split(data)
     print(f"{len(subsidies)}制度を書き出しました: {os.path.relpath(OUT, ROOT)}")
 
 

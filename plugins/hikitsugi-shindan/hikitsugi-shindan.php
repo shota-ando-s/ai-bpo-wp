@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: かんたんAI 補助金診断
- * Description: 所在地・目的・費用から、使える補助金と実質の自己負担を試算する診断ツール。固定ページにショートコード [hikitsugi_shindan] を置いて使う。データは data/subsidies.json（scripts/build_shindan_data.py で data/subsidies/*.yml から生成）。
- * Version:     1.0.0
+ * Description: 所在地・目的・費用から、使える補助金と実質の自己負担を試算する診断ツール。固定ページにショートコード [hikitsugi_shindan] を置いて使う。データは data/index.json と data/pref/（scripts/build_shindan_data.py で data/subsidies/*.yml から生成）。
+ * Version:     1.1.0
  * Author:      株式会社ふえん
  *
  * @package Hikitsugi
@@ -28,13 +28,20 @@ add_action( 'wp_enqueue_scripts', function () {
  * @return string HTML。
  */
 add_shortcode( 'hikitsugi_shindan', function () {
-	$json = file_get_contents( plugin_dir_path( __FILE__ ) . 'data/subsidies.json' );
+	// ページに入れるのは都道府県の一覧だけ。制度のデータは、選ばれた県の分を shindan.js が読む
+	$json = file_get_contents( plugin_dir_path( __FILE__ ) . 'data/index.json' );
 	if ( false === $json ) {
 		return '';
 	}
 	wp_enqueue_style( 'hikitsugi-shindan' );
 	wp_enqueue_script( 'hikitsugi-shindan' );
-	wp_add_inline_script( 'hikitsugi-shindan', 'window.HIKITSUGI_SHINDAN_DATA = ' . $json . ';', 'before' );
+	// テーマが FAQ の構造化データを作るときにも本文が組み立てられ、1ページで2回呼ばれる。データを入れるのは1回だけ
+	static $added = false;
+	if ( ! $added ) {
+		$added = true;
+		$base  = wp_json_encode( plugin_dir_url( __FILE__ ) . 'data/pref/' );
+		wp_add_inline_script( 'hikitsugi-shindan', 'window.HIKITSUGI_SHINDAN_DATA = ' . $json . ';window.HIKITSUGI_SHINDAN_BASE = ' . $base . ';', 'before' );
+	}
 
 	ob_start();
 	?>
@@ -45,6 +52,10 @@ add_shortcode( 'hikitsugi_shindan', function () {
 				<div class="hs-row">
 					<label>都道府県<select name="pref"></select></label>
 					<label>市区町村<select name="city"></select></label>
+				</div>
+				<div class="hs-load-error" role="alert" hidden>
+					<p>補助金のデータを読み込めませんでした。通信の状態を確かめて、もう一度お試しください。</p>
+					<button type="button" class="hs-retry">もう一度読み込む</button>
 				</div>
 			</fieldset>
 			<fieldset>

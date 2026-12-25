@@ -1,7 +1,8 @@
 /**
  * 補助金診断＋実質負担シミュレーター
  *
- * データは PHP 側が window.HIKITSUGI_SHINDAN_DATA に入れる（data/subsidies.json）。
+ * 都道府県の一覧は PHP 側が window.HIKITSUGI_SHINDAN_DATA に入れる（data/index.json）。
+ * 市区町村と制度のデータは、選ばれた県の分だけを data/pref/<県>.json から読む。
  * 計算ロジック（Logic）は DOM に依存しないので、Node からも読み込んでテストできる。
  */
 (function (root) {
@@ -17,6 +18,8 @@
 		next: '来年度の見込み',
 		check: '受付状況を要確認',
 	};
+
+	var LOAD_TIMEOUT = 20000; // 県のデータを待つ時間（ミリ秒）
 
 	// ---------- 計算ロジック ----------
 
@@ -291,21 +294,67 @@
 		return isFinite(v) && v > 0 ? v : 0;
 	}
 
-	function init(rootEl, data) {
+	/** 県のデータを読む関数を作る。一度読めた県は使い回し、失敗した県は次に呼ばれたときに読み直す */
+	function createLoader(index, base) {
+		var cache = {};
+		return function (code) {
+			if (cache[code]) return cache[code];
+			var area = index.areas.filter(function (a) { return a.code === code; })[0];
+			var timer;
+			var timeout = new Promise(function (resolve, reject) {
+				timer = setTimeout(function () { reject(new Error('timeout')); }, LOAD_TIMEOUT);
+			});
+			var request = fetch(base + code + '.json?v=' + area.v).then(function (res) {
+				if (!res.ok) throw new Error('HTTP ' + res.status);
+				return res.json();
+			});
+			cache[code] = Promise.race([request, timeout]).then(function (d) {
+				clearTimeout(timer);
+				return {
+					generated: index.generated,
+					areas: [{ code: area.code, name: area.name, cities: d.cities }],
+					subsidies: d.subsidies,
+				};
+			}, function (err) {
+				clearTimeout(timer);
+				delete cache[code];
+				throw err;
+			});
+			return cache[code];
+		};
+	}
+
+	function init(rootEl, index, load) {
 		var form = rootEl.querySelector('form');
 		var prefSel = form.elements.pref;
 		var citySel = form.elements.city;
+		var submit = form.querySelector('[type="submit"]');
+		var error = rootEl.querySelector('.hs-load-error');
 		var result = rootEl.querySelector('.hs-result');
+		var data = null; // 選ばれている県のデータ。読み込み中と失敗したときは null
 
-		prefSel.innerHTML = data.areas.map(function (a) {
+		prefSel.innerHTML = index.areas.map(function (a) {
 			return '<option value="' + esc(a.code) + '">' + esc(a.name) + '</option>';
 		}).join('');
 
-		function fillCities() {
-			var pref = data.areas.filter(function (a) { return a.code === prefSel.value; })[0];
-			citySel.innerHTML = '<option value="">上記以外の市区町村</option>' + pref.cities.map(function (c) {
-				return '<option value="' + esc(c.code) + '">' + esc(c.name) + '</option>';
-			}).join('');
+		function loadPref() {
+			var code = prefSel.value;
+			data = null;
+			error.hidden = true;
+			citySel.disabled = submit.disabled = true;
+			citySel.innerHTML = '<option value="">読み込み中…</option>';
+			load(code).then(function (d) {
+				if (prefSel.value !== code) return; // 読んでいる間に別の県が選ばれた
+				data = d;
+				citySel.innerHTML = '<option value="">上記以外の市区町村</option>' + d.areas[0].cities.map(function (c) {
+					return '<option value="' + esc(c.code) + '">' + esc(c.name) + '</option>';
+				}).join('');
+				citySel.disabled = submit.disabled = false;
+			}, function () {
+				if (prefSel.value !== code) return;
+				citySel.innerHTML = '<option value="">読み込めませんでした</option>';
+				error.hidden = false;
+			});
 		}
 
 		function toggleCost() {
@@ -315,13 +364,15 @@
 			rootEl.querySelector('.hs-cost-total-label').textContent = form.elements.purpose.value === 'training' ? '研修費用の合計（円）' : 'コンサル費用の合計（円）';
 		}
 
-		prefSel.addEventListener('change', fillCities);
+		prefSel.addEventListener('change', loadPref);
+		error.querySelector('.hs-retry').addEventListener('click', loadPref);
 		Array.prototype.forEach.call(form.elements.purpose, function (r) { r.addEventListener('change', toggleCost); });
-		fillCities();
+		loadPref();
 		toggleCost();
 
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
+			if (!data) return;
 			render(result, data, {
 				pref: prefSel.value,
 				city: citySel.value,
@@ -341,9 +392,10 @@
 
 	if (typeof document !== 'undefined') {
 		document.addEventListener('DOMContentLoaded', function () {
-			var data = root.HIKITSUGI_SHINDAN_DATA;
-			if (!data) return;
-			Array.prototype.forEach.call(document.querySelectorAll('.hikitsugi-shindan'), function (el) { init(el, data); });
+			var index = root.HIKITSUGI_SHINDAN_DATA;
+			if (!index) return;
+			var load = createLoader(index, root.HIKITSUGI_SHINDAN_BASE);
+			Array.prototype.forEach.call(document.querySelectorAll('.hikitsugi-shindan'), function (el) { init(el, index, load); });
 		});
 	}
 })(typeof window !== 'undefined' ? window : globalThis);
