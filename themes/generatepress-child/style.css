@@ -1,7 +1,7 @@
 /*
 Theme Name: GeneratePress Child
 Template: generatepress
-Version: 1.6
+Version: 1.7
 */
 
 /* =============================
@@ -768,6 +768,14 @@ a:active {
 /* 投稿日ラベル（更新日がある時だけ表示） */
 .single .entry-header .entry-meta time.updated + time.entry-date.published::before {
   content: "投稿日 ";
+}
+
+/* 執筆者と運営会社（inc/editorial-author.php） */
+.entry-editorial {
+  font-size: 0.82rem;
+  color: #5a6376;
+  margin: -1.6rem 0 0;
+  text-align: right;
 }
 
 /* 著者名を非表示 */
