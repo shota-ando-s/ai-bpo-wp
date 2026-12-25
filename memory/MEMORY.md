@@ -12,3 +12,5 @@
 - [ブランド名はかんたんAI](project_brand_name.md) — 2026-11-08にヒキツギAIから変更。旧称ヒキツギAI・オフボードは使わない。架空の事例・実績・提携は書かない。
 - [連載「#ルーティン地獄」](project_routine_jigoku.md) — くり返す業務をだましだまし続ける状態を、業種を特定した場面とAIでのBefore/Afterで書く連載（SNS漫画の記事版、名前は仮）。9つの型。架空の場面は想定例と明記すれば可。まず3本（図鑑・入金消込・工務店の転記）。企画書 docs/routine-jigoku-brief.md
 - [返事は日本語で](feedback_reply_in_japanese.md) — ユーザーへの返事は必ず日本語。英語で返さない。
+- [著者と監修](project_author_supervisor.md) — 著者は「かんたんAI編集部」。記事64本は未監修なので監修を付けない。地域・診断ページは監修済みなので表示を残す。
+- [引き継ぎ書の記事の加筆案](project_handover_template_draft.md) — 了承済み・未公開。2026-12-28の週次のあとに公開を確認する。手順は docs/drafts/hikitsugi-sho/README.md
