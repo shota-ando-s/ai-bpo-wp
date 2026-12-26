@@ -520,6 +520,44 @@ add_filter( 'the_content', function ( $content ) {
 	return $content;
 }, 101 );
 
+/**
+ * 記事末の相談案内の見出しと説明。記事のカテゴリに合わせる。
+ *
+ * @param int $post_id 記事のID。
+ * @return array{0: string, 1: string}
+ */
+function hikitsugi_article_cta_text( $post_id ) {
+	$copy = [
+		'業務引き継ぎ'     => [ '引き継ぎ書を作る時間がないときは、ご相談ください', '「後任が決まっていない」「担当者しか知らない作業が多い」という段階でも大丈夫です。何から手をつければよいか、一緒に整理します。' ],
+		'オフボーディング' => [ '退職・異動の引き継ぎで困ったら、ご相談ください', '「担当者しか知らない作業が多い」「後任がいない」という段階でも大丈夫です。何から手をつければよいか、一緒に整理します。' ],
+		'BPO基礎知識'      => [ '外注するか、AIに任せるか。迷ったらご相談ください', '任せたい業務が決まっていなくても大丈夫です。どの業務がAIに向いているか、一緒に整理します。' ],
+	];
+	foreach ( $copy as $category => $text ) {
+		if ( has_category( $category, $post_id ) ) {
+			return $text;
+		}
+	}
+	return [ '自社のどの業務をAIに任せられるか、ご相談ください', '任せたい業務が決まっていなくても大丈夫です。進め方と費用の目安を、一緒に整理します。' ];
+}
+
+// 投稿: 読み終わった所に、記事の内容に合わせた相談の案内を出す
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_single() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	list( $title, $text ) = hikitsugi_article_cta_text( get_the_ID() );
+	$from = rawurlencode( get_post_field( 'post_name', get_the_ID() ) );
+	return $content . '<aside class="article-cta" aria-label="無料相談のご案内">'
+		. '<p class="article-cta-title">' . esc_html( $title ) . '</p>'
+		. '<p class="article-cta-text">' . esc_html( $text ) . '</p>'
+		. '<p class="article-cta-links">'
+		. '<a class="article-cta-button" href="' . esc_url( home_url( '/contact/?from=' . $from ) ) . '">無料で相談する</a>'
+		. '<a class="article-cta-sub" href="' . esc_url( home_url( '/contact/?want=doc&from=' . $from ) ) . '">資料だけほしい</a>'
+		. '</p>'
+		. '<p class="article-cta-note">会社名・お名前・メールだけで送れます。しつこい営業はしません。</p>'
+		. '</aside>';
+}, 102 );
+
 // 投稿・診断・地域ページ: サイドバーにCTA・ピックアップ・カテゴリを出力
 add_action( 'generate_before_right_sidebar_content', function() {
 	if ( ! hikitsugi_has_blog_sidebar() ) return;
@@ -588,7 +626,7 @@ function generate_add_footer_info() {
 		<a href="<?php echo esc_url( home_url( '/shindan/' ) ); ?>">補助金診断</a>
 		<a href="<?php echo esc_url( home_url( '/area/' ) ); ?>">地域別AI導入ガイド</a>
 		<a href="https://fuenn.co.jp/privacypolicy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
-		<a href="<?php echo esc_url( home_url( '/#form' ) ); ?>">お問い合わせ</a>
+		<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">お問い合わせ</a>
 	</div>
 	<?php
 }

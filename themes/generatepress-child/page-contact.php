@@ -32,7 +32,7 @@ add_action( 'wp_head', function() {
 	.cp-hero {
 		background: linear-gradient(135deg, #0d1b4b 0%, #1a56db 100%);
 		color: #fff;
-		padding: 72px 40px 64px;
+		padding: 48px 40px 44px;
 		text-align: center;
 	}
 	.cp-hero h1 {
@@ -52,11 +52,11 @@ add_action( 'wp_head', function() {
 	/* ===== フォームエリア ===== */
 	.cp-form-section {
 		background: #fff;
-		padding: 56px 40px 80px;
+		padding: 44px 40px 72px;
 	}
 	.cp-form-intro {
 		text-align: center;
-		margin-bottom: 40px;
+		margin-bottom: 28px;
 	}
 	.cp-form-intro h2 {
 		font-size: clamp(1.3rem, 3vw, 1.8rem);
@@ -104,6 +104,37 @@ add_action( 'wp_head', function() {
 		margin-left: 6px;
 		vertical-align: 1px;
 	}
+	.cf7-optional {
+		font-size: .78rem;
+		font-weight: 400;
+		color: #5a5a7a;
+		margin-left: 6px;
+	}
+	.cf7-note {
+		margin: 16px 0 0;
+		font-size: .88rem;
+		line-height: 1.7;
+		text-align: center;
+		color: #4a4a6a;
+	}
+	.cp-done {
+		margin-top: 24px;
+		padding: 24px;
+		background: #fff;
+		border: 1px solid #e0e7ff;
+		border-radius: 12px;
+		text-align: center;
+	}
+	.cp-done p { margin: 0 0 14px; font-size: .95rem; line-height: 1.7; }
+	.cp-done a {
+		display: inline-block;
+		padding: 14px 28px;
+		border-radius: 50px;
+		background: #1a56db;
+		color: #fff;
+		font-weight: 700;
+		text-decoration: none;
+	}
 	.cf7-label .wpcf7-form-control-wrap {
 		display: block;
 		margin-top: 8px;
@@ -118,7 +149,7 @@ add_action( 'wp_head', function() {
 		padding: 12px 16px;
 		border: 2px solid #e0e7ff;
 		border-radius: 10px;
-		font-size: .95rem;
+		font-size: 16px; /* 16px未満だと iPhone で入力時に画面が拡大する */
 		font-family: inherit;
 		color: #1a1a2e;
 		background: #fff;
@@ -143,7 +174,7 @@ add_action( 'wp_head', function() {
 	}
 	.cp-form-box .wpcf7-form textarea {
 		resize: vertical;
-		min-height: 140px;
+		min-height: 110px;
 	}
 
 	/* 同意チェックボックス */
@@ -316,7 +347,7 @@ get_header();
 	<section class="cp-hero">
 		<div class="cp-inner">
 			<h1>お問い合わせ・無料相談</h1>
-			<p class="cp-hero-sub">当社のサービスにご関心をお寄せいただきありがとうございます。<br>ご相談からご提案まで全て無料で対応させていただきますので、何なりとお申し付けくださいませ。</p>
+			<p class="cp-hero-sub">「何から相談すればいいか分からない」という段階でも大丈夫です。<br>ご相談からご提案まで無料です。</p>
 		</div>
 	</section>
 
@@ -325,11 +356,15 @@ get_header();
 		<div class="cp-inner">
 			<div class="cp-form-intro">
 				<h2>お問い合わせフォーム</h2>
-				<p>以下のフォームにご入力の上、送信してください。<br>折り返しご連絡いたします。</p>
+				<p>必須は、会社名・お名前・メールの3つと、個人情報保護方針への同意だけです。</p>
 			</div>
 
 			<div class="cp-form-box">
 				<?php echo do_shortcode('[contact-form-7 id="19"]'); ?>
+				<div id="cp-done" class="cp-done" hidden>
+					<p>サービス紹介資料は、こちらからすぐにご覧いただけます。</p>
+					<a href="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/docs/hikitsugi-ai-service-guide.pdf' ); ?>" target="_blank" rel="noopener">資料を見る（PDF）</a>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -360,6 +395,47 @@ get_header();
 	</section>
 
 </div><!-- .cp-wrap -->
+
+<script>
+/* 補助金診断や記事から来たとき、分かっている内容を先に入れておく。
+     ?from=shindan&area=地域&purpose=目的 … 用件と相談内容に入れる
+     ?want=doc                            … 用件を「資料だけほしい」にする */
+(function () {
+	var form = document.querySelector('.cp-form-box form.wpcf7-form');
+	if (!form) return;
+	var params = new URLSearchParams(window.location.search);
+	var type = form.elements['inquiry-type'];
+	var message = form.elements['your-message'];
+
+	function clean(key) {
+		return (params.get(key) || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+	}
+	/* reset() のあとも残るよう、初期値として入れる */
+	function choose(label) {
+		Array.prototype.forEach.call(type ? type.options : [], function (o) {
+			o.defaultSelected = o.selected = o.value === label;
+		});
+	}
+
+	if (params.get('from') === 'shindan') {
+		choose('導入の相談をしたい');
+		var lines = ['AI活用診断を申し込みます。'];
+		if (clean('area')) lines.push('地域：' + clean('area'));
+		if (clean('purpose')) lines.push('目的：' + clean('purpose'));
+		if (message && !message.value) message.value = lines.join('\n') + '\n';
+	} else if (params.get('want') === 'doc') {
+		choose('資料だけほしい');
+	}
+
+	/* 送信後、取材・パートナー以外の用件なら資料のリンクを出す */
+	document.addEventListener('wpcf7mailsent', function (e) {
+		var sent = (e.detail.inputs || []).filter(function (i) { return i.name === 'inquiry-type'; })[0];
+		if (sent && /話を聞きたい|導入の相談|資料/.test(sent.value)) {
+			document.getElementById('cp-done').hidden = false;
+		}
+	});
+})();
+</script>
 
 <?php
 get_footer();

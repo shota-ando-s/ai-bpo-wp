@@ -1,0 +1,31 @@
+<div class="lp-fgroup">
+<label for="lp-company" class="lp-flabel">会社名 <span class="lp-freq">必須</span></label>
+[text* company-name id:lp-company autocomplete:organization class:lp-field]
+</div>
+<div class="lp-fgroup">
+<label for="lp-name" class="lp-flabel">お名前 <span class="lp-freq">必須</span></label>
+[text* your-name id:lp-name autocomplete:name class:lp-field]
+</div>
+<div class="lp-fgroup">
+<label for="lp-email" class="lp-flabel">メールアドレス <span class="lp-freq">必須</span></label>
+[email* your-email id:lp-email autocomplete:email class:lp-field]
+</div>
+<div class="lp-fbox">
+<span class="lp-flabel lp-fbox-label">ご希望 <span class="lp-fopt">任意</span></span>
+[checkbox request-type id:lp-request class:lp-check use_label_element default:1 "サービス紹介資料が欲しい" "話を聞いてみたい"]
+</div>
+<div class="lp-fgroup">
+<label for="lp-size" class="lp-flabel">従業員数 <span class="lp-fopt">任意</span></label>
+[select company-size id:lp-size class:lp-field first_as_label "選択してください" "〜10名" "11〜50名" "51〜100名" "101名以上"]
+</div>
+<div class="lp-fgroup">
+<label for="lp-timing" class="lp-flabel">引き継ぎ予定時期 <span class="lp-fopt">任意</span></label>
+[select handover-timing id:lp-timing class:lp-field first_as_label "選択してください" "1ヶ月以内" "3ヶ月以内" "半年以内" "未定"]
+</div>
+<div class="lp-fbox">
+[acceptance acceptance-check id:lp-acceptance class:lp-check] <a href="https://fuenn.co.jp/privacypolicy.html" target="_blank" rel="noopener">個人情報保護方針</a>に同意する<span style="white-space:nowrap">（必須）</span> [/acceptance]
+</div>
+<div class="lp-fsubmit">
+[submit id:lp-submit class:lp-btn "資料請求・お問い合わせを送信する"]
+</div>
+<p class="lp-fnote">資料は送信後すぐにご覧いただけます。ご相談には2営業日以内にメールでご返信します。しつこい営業はしません。</p>

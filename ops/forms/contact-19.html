@@ -1,0 +1,37 @@
+<div class="cf7-field-wrap">
+<label class="cf7-label">会社名 <span class="cf7-required">必須</span>
+    [text* company-name autocomplete:organization placeholder "例：〇〇株式会社"] </label>
+</div>
+
+<div class="cf7-field-wrap">
+<label class="cf7-label">お名前 <span class="cf7-required">必須</span>
+    [text* your-name autocomplete:name placeholder "例：山田 太郎"] </label>
+</div>
+
+<div class="cf7-field-wrap">
+<label class="cf7-label">メールアドレス <span class="cf7-required">必須</span>
+    [email* your-email autocomplete:email placeholder "例：yamada@example.co.jp"] </label>
+</div>
+
+<div class="cf7-field-wrap">
+<label class="cf7-label">ご用件 <span class="cf7-optional">任意</span>
+    [select inquiry-type "まずは話を聞きたい（内容はまだ決まっていない）" "導入の相談をしたい" "資料だけほしい" "パートナー制度について知りたい" "メディア取材を依頼したい" "その他"] </label>
+</div>
+
+<div class="cf7-field-wrap">
+<label class="cf7-label">ご相談内容 <span class="cf7-optional">任意</span>
+    [textarea your-message rows:4 placeholder "ひとことでも、空欄のままでも送れます。&#10;例：来月退職する経理担当の引き継ぎで困っている"] </label>
+</div>
+
+<div class="cf7-field-wrap">
+<label class="cf7-label">電話番号 <span class="cf7-optional">任意</span>
+    [tel your-tel autocomplete:tel placeholder "例：03-1234-5678"] </label>
+</div>
+
+<div class="cf7-acceptance-wrap">
+[acceptance acceptance-check] <a href="https://fuenn.co.jp/privacypolicy.html" target="_blank" rel="noopener">個人情報保護方針</a>に同意する<span style="white-space:nowrap">（必須）</span> [/acceptance]
+</div>
+
+[submit "無料で送信する"]
+
+<p class="cf7-note">2営業日以内にメールでご返信します。しつこい営業はしません。</p>

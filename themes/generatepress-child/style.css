@@ -1,7 +1,7 @@
 /*
 Theme Name: GeneratePress Child
 Template: generatepress
-Version: 1.7
+Version: 1.8
 */
 
 /* =============================
@@ -1117,4 +1117,69 @@ a:active {
   max-width: 100%;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* =============================
+   記事末の相談案内
+   ============================= */
+.article-cta {
+  margin: 3em 0 0;
+  padding: 28px 24px;
+  border: 1px solid #d7e1f3;
+  border-radius: 10px;
+  background: #eef4fd;
+  text-align: center;
+}
+
+.article-cta p {
+  margin: 0;
+}
+
+.article-cta .article-cta-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #1a3a6e;
+}
+
+.article-cta .article-cta-text {
+  margin: 10px auto 20px;
+  max-width: 34em;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.article-cta .article-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 24px;
+}
+
+.article-cta a.article-cta-button {
+  padding: 15px 36px;
+  border-radius: 50px;
+  background: #1a3a6e;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.article-cta a.article-cta-button:hover {
+  background: #26519a;
+  color: #fff;
+}
+
+.article-cta a.article-cta-sub {
+  color: #1a3a6e;
+  text-decoration: underline;
+}
+
+.article-cta .article-cta-note {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: #4a4a6a;
 }

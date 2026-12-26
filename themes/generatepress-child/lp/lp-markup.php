@@ -17,7 +17,7 @@
  * @var string $lp_tokusho     特定商取引法に基づく表記URL
  * @var string $lp_company     運営会社サイトURL
  * @var string $lp_archives    記事一覧URL
- * @var string $lp_checklist   業務チェックリスト配布サイトのURL
+ * @var string $lp_checklist   業務チェックリスト配布サイトのURL（空なら帯ごと出さない）
  * @var string $lp_pdf         サービス紹介資料PDFのURL
  * @var string $lp_form_action フォームの送信先（未接続なので既定は '#'）
  * @var array  $lp_pickup      ピックアップ記事（空なら該当セクションごと出さない）
@@ -40,7 +40,7 @@ if ( ! isset( $lp_privacy ) )     { $lp_privacy     = 'https://fuenn.co.jp/priva
 if ( ! isset( $lp_tokusho ) )     { $lp_tokusho     = '/tokushoho/'; }
 if ( ! isset( $lp_company ) )     { $lp_company     = 'https://fuenn.co.jp/'; }
 if ( ! isset( $lp_archives ) )    { $lp_archives    = '/archives/'; }
-if ( ! isset( $lp_checklist ) )   { $lp_checklist   = 'https://checklist.hikitsugi.jp/'; }
+if ( ! isset( $lp_checklist ) )   { $lp_checklist   = ''; }
 if ( ! isset( $lp_pdf ) )         { $lp_pdf         = '/wp-content/themes/generatepress-child/assets/docs/hikitsugi-ai-service-guide.pdf'; }
 if ( ! isset( $lp_form_action ) ) { $lp_form_action = '#'; }
 if ( ! isset( $lp_pickup ) )      { $lp_pickup      = array(); }
@@ -270,7 +270,9 @@ $lp_corp = array(
 	<!-- ============================================================
 	     01-2 チェックリスト配布バナー（LINEカラーの帯）
 	     別サイト（checklist.hikitsugi.jp）への導線。帯全体がリンク。
+	     2026-12-26 配布サイトがHTTPSで開けないため止めている。直ったら $lp_checklist にURLを入れる。
 	     ============================================================ -->
+	<?php if ( '' !== $lp_checklist ) : ?>
 	<a href="<?php echo $u_checklist; ?>" class="lp-hv-line" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; min-height:65px; padding:12px clamp(20px,5vw,40px); background:#06C755; color:#FFFFFF; font-size:clamp(14px,3.7vw,18px); font-weight:700; line-height:1.6; text-align:center">
 		<span style="flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; background:#FFFFFF; color:#04803B; border-radius:4px; padding:5px 10px; font-size:clamp(11px,2.9vw,13px); font-weight:700; letter-spacing:0.04em; line-height:1">
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto; display:block"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>期間限定
@@ -278,6 +280,7 @@ $lp_corp = array(
 		<!-- 下線が行またぎで途切れないよう、この語だけは折り返さない -->
 		<span>業種別・職種別の業務チェックリストを無料で<span style="text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:2px; white-space:nowrap">ダウンロード</span>する</span>
 	</a>
+	<?php endif; ?>
 
 	<!-- ============================================================
 	     02 課題提起
@@ -301,7 +304,7 @@ $lp_corp = array(
 	     subgrid で「課題カード／矢印帯／解決カード」の高さを3列で揃える。
 	     スマホの1列表示でも各ペアは必ず隣接する。
 	     ============================================================ -->
-	<section style="background:#FFFFFF; color:#333333; border-top:1px solid #DFE7F3; border-bottom:1px solid #DFE7F3">
+	<section id="approach" style="background:#FFFFFF; color:#333333; border-top:1px solid #DFE7F3; border-bottom:1px solid #DFE7F3">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
 			<h2 style="margin:0 0 clamp(32px,7vw,56px); <?php echo $s_h2; ?>; color:#333333">休・退職者の引き継ぎ問題は、<br>AIで解決できます。</h2>
 
@@ -564,7 +567,7 @@ $lp_corp = array(
 			<div style="text-align:center">
 				<h2 style="margin:0 0 clamp(24px,5vw,36px); font-size:clamp(20px,5.2vw,30px); line-height:1.6; font-weight:900; color:#FFFFFF">特長や進め方がわかる資料はこちら</h2>
 				<!-- 資料PDFを用意したら href を差し替える -->
-				<a href="#form" class="lp-hv-navy-pale" style="display:inline-block; background:#FFFFFF; color:#0F2961; font-weight:700; font-size:clamp(15px,4vw,17px); padding:19px 34px; border-radius:6px; line-height:1.4">サービス資料をダウンロードする</a>
+				<a href="#form" class="lp-hv-navy-pale" style="display:inline-block; background:#FFFFFF; color:#0F2961; font-weight:700; font-size:clamp(15px,4vw,17px); padding:19px 34px; border-radius:6px; line-height:1.4">詳細な資料を請求する</a>
 				<p style="margin:clamp(18px,4vw,24px) 0 0"><a href="#form" class="lp-hv-white" style="font-size:clamp(13px,3.5vw,14.5px); color:#C6D3EA; border-bottom:1px solid #4A6394; padding-bottom:2px">お問い合わせ</a></p>
 			</div>
 		</div>
@@ -714,6 +717,7 @@ $lp_corp = array(
 			<h2 style="margin:0; font-size:clamp(22px,5.6vw,40px); line-height:1.45; font-weight:900; color:#FFFFFF">うまくいかない業務の引き継ぎ、<br>私たちにお任せください！</h2>
 			<div style="height:clamp(40px,9vw,72px)" aria-hidden="true"></div>
 			<p style="margin:0; font-size:clamp(15px,4.2vw,20px); line-height:1.9; color:#C6D3EA; font-weight:500">かんたんAIは人よりも速く、正確に<br>知識と作業を引き継ぎます。</p>
+			<p style="margin:clamp(20px,4.5vw,32px) 0 0; font-size:clamp(14px,3.9vw,16px); line-height:1.9; color:#FFFFFF; font-weight:700">資料請求・お問い合わせ（無料）<br>会社名・お名前・メールだけで送れます。</p>
 
 			<?php if ( '' !== $lp_form_html ) : ?>
 
@@ -735,7 +739,7 @@ $lp_corp = array(
 				</div>
 
 				<div style="display:flex; flex-direction:column; gap:8px">
-					<label for="lp-name" style="<?php echo $s_field_label; ?>">氏名 <span style="color:#0F2961">必須</span></label>
+					<label for="lp-name" style="<?php echo $s_field_label; ?>">お名前 <span style="color:#0F2961">必須</span></label>
 					<input id="lp-name" name="name" type="text" required autocomplete="name" style="<?php echo $s_field; ?>">
 				</div>
 
@@ -746,8 +750,8 @@ $lp_corp = array(
 				</div>
 
 				<div style="display:flex; flex-direction:column; gap:8px">
-					<label for="lp-size" style="<?php echo $s_field_label; ?>">従業員数 <span style="color:#0F2961">必須</span></label>
-					<select id="lp-size" name="size" required style="<?php echo $s_field; ?>">
+					<label for="lp-size" style="<?php echo $s_field_label; ?>">従業員数 <span style="color:#5A6376">任意</span></label>
+					<select id="lp-size" name="size" style="<?php echo $s_field; ?>">
 						<option value="">選択してください</option>
 						<option value="10">〜10名</option>
 						<option value="50">11〜50名</option>
@@ -757,8 +761,8 @@ $lp_corp = array(
 				</div>
 
 				<div style="display:flex; flex-direction:column; gap:8px">
-					<label for="lp-timing" style="<?php echo $s_field_label; ?>">引き継ぎ予定時期 <span style="color:#0F2961">必須</span></label>
-					<select id="lp-timing" name="timing" required style="<?php echo $s_field; ?>">
+					<label for="lp-timing" style="<?php echo $s_field_label; ?>">引き継ぎ予定時期 <span style="color:#5A6376">任意</span></label>
+					<select id="lp-timing" name="timing" style="<?php echo $s_field; ?>">
 						<option value="">選択してください</option>
 						<option value="1m">1ヶ月以内</option>
 						<option value="3m">3ヶ月以内</option>
@@ -789,11 +793,11 @@ $lp_corp = array(
 
 				<label for="lp-acceptance" style="display:flex; align-items:flex-start; gap:12px; font-size:15px; line-height:1.7; padding:14px; border:1px solid #DFE7F3; border-radius:6px; background:#FBFCFE; cursor:pointer">
 					<input id="lp-acceptance" name="acceptance" type="checkbox" value="1" required style="width:20px; height:20px; margin:2px 0 0; accent-color:#0F2961">
-					<span><a href="<?php echo $u_privacy; ?>" target="_blank" rel="noopener">個人情報保護方針</a>に同意する</span>
+					<span><a href="<?php echo $u_privacy; ?>" target="_blank" rel="noopener">個人情報保護方針</a>に同意する<span style="white-space:nowrap">（必須）</span></span>
 				</label>
 
-				<button type="submit" class="lp-hv-navy" style="width:100%; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,18px); padding:20px; border:none; border-radius:6px; cursor:pointer; min-height:56px">お問い合わせを送信する</button>
-				<p style="margin:0; font-size:12.5px; line-height:1.8; color:#5A6376">※ しつこい営業は行いません。まずは可否のご相談だけでも歓迎です。</p>
+				<button type="submit" class="lp-hv-navy" style="width:100%; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,18px); padding:20px; border:none; border-radius:6px; cursor:pointer; min-height:56px">資料請求・お問い合わせを送信する</button>
+				<p style="margin:0; font-size:12.5px; line-height:1.8; color:#5A6376">資料は送信後すぐにご覧いただけます。ご相談には2営業日以内にメールでご返信します。しつこい営業はしません。</p>
 			</form>
 
 			<?php endif; ?>

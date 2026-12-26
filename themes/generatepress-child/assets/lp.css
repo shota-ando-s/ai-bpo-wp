@@ -173,6 +173,7 @@ body.lp-body {
 }
 
 .lp-body .lp-fgroup + .lp-fgroup,
+.lp-body .lp-fbox + .lp-fgroup,
 .lp-body .lp-fbox,
 .lp-body .lp-fsubmit {
 	margin-top: 22px;
@@ -185,6 +186,11 @@ body.lp-body {
 
 .lp-body .lp-freq {
 	color: #0f2961;
+}
+
+.lp-body .lp-fopt {
+	color: #5a6376;
+	font-weight: 400;
 }
 
 /* CF7 は入力欄を <span class="wpcf7-form-control-wrap"> で包む。
