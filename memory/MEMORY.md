@@ -14,3 +14,4 @@
 - [返事は日本語で](feedback_reply_in_japanese.md) — ユーザーへの返事は必ず日本語。英語で返さない。
 - [著者と監修](project_author_supervisor.md) — 著者は「かんたんAI編集部」。記事64本は未監修なので監修を付けない。地域・診断ページは監修済みなので表示を残す。
 - [引き継ぎ書の記事の加筆案](project_handover_template_draft.md) — 了承済み・未公開。2026-12-28の週次のあとに公開を確認する。手順は docs/drafts/hikitsugi-sho/README.md
+- [訴求はくり返す作業](project_positioning_routine_work.md) — 2026-12-29決定。引き継ぎの訴求はやめ、LPと記事を「毎月くり返す作業をAIに任せる」に合わせる。

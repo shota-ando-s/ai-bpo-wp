@@ -552,7 +552,6 @@ add_filter( 'the_content', function ( $content ) {
 		. '<p class="article-cta-text">' . esc_html( $text ) . '</p>'
 		. '<p class="article-cta-links">'
 		. '<a class="article-cta-button" href="' . esc_url( home_url( '/contact/?from=' . $from ) ) . '">無料で相談する</a>'
-		. '<a class="article-cta-sub" href="' . esc_url( home_url( '/contact/?want=doc&from=' . $from ) ) . '">資料だけほしい</a>'
 		. '</p>'
 		. '<p class="article-cta-note">会社名・お名前・メールだけで送れます。しつこい営業はしません。</p>'
 		. '</aside>';

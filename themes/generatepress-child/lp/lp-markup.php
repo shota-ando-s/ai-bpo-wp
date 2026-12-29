@@ -18,7 +18,6 @@
  * @var string $lp_company     運営会社サイトURL
  * @var string $lp_archives    記事一覧URL
  * @var string $lp_checklist   業務チェックリスト配布サイトのURL（空なら帯ごと出さない）
- * @var string $lp_pdf         サービス紹介資料PDFのURL
  * @var string $lp_form_action フォームの送信先（未接続なので既定は '#'）
  * @var array  $lp_pickup      ピックアップ記事（空なら該当セクションごと出さない）
  * @var array  $lp_latest      新着記事（空なら該当セクションごと出さない）
@@ -41,7 +40,6 @@ if ( ! isset( $lp_tokusho ) )     { $lp_tokusho     = '/tokushoho/'; }
 if ( ! isset( $lp_company ) )     { $lp_company     = 'https://fuenn.co.jp/'; }
 if ( ! isset( $lp_archives ) )    { $lp_archives    = '/archives/'; }
 if ( ! isset( $lp_checklist ) )   { $lp_checklist   = ''; }
-if ( ! isset( $lp_pdf ) )         { $lp_pdf         = '/wp-content/themes/generatepress-child/assets/docs/hikitsugi-ai-service-guide.pdf'; }
 if ( ! isset( $lp_form_action ) ) { $lp_form_action = '#'; }
 if ( ! isset( $lp_pickup ) )      { $lp_pickup      = array(); }
 if ( ! isset( $lp_latest ) )      { $lp_latest      = array(); }
@@ -56,7 +54,6 @@ $u_tokusho  = htmlspecialchars( $lp_tokusho, ENT_QUOTES );
 $u_company  = htmlspecialchars( $lp_company, ENT_QUOTES );
 $u_archives  = htmlspecialchars( $lp_archives, ENT_QUOTES );
 $u_checklist = htmlspecialchars( $lp_checklist, ENT_QUOTES );
-$u_pdf      = htmlspecialchars( $lp_pdf, ENT_QUOTES );
 $u_form     = htmlspecialchars( $lp_form_action, ENT_QUOTES );
 
 /* ------------------------------------------------------------------
@@ -82,51 +79,67 @@ $s_corp_value    = 'margin:0; flex:1 1 240px; min-width:0; font-size:clamp(13.5p
 $s_dots          = 'position:absolute; left:-4%; top:-4%; width:108%; height:108%; background-image:radial-gradient(circle,rgba(15,41,97,0.2) 1.4px,transparent 1.6px); background-size:34px 34px; will-change:transform; animation:geoDotA 24s ease-in-out infinite alternate';
 $s_h2            = 'font-size:clamp(24px,6.4vw,42px); line-height:1.45; font-weight:900; text-align:center';
 
-/* 02 課題提起 */
+/* 02 課題提起（くり返しの作業。型は docs/routine-jigoku-brief.md の6章） */
 $lp_problems = array(
-	'休職中や退職後の本人に、連絡してしまっている',
-	'「前任者しか知らない」取引先の事情がある',
-	'過去のやり取りは残っているが、探せない',
-	'月次や年次の作業を見落とし、クレームになる',
-	'後任の業務が倍になり、組織が疲弊している',
-	'引き継ぐ本人が、産休直前まで残業している',
+	'見積の金額を、発注書や請求書に打ち直している',
+	'銀行の明細と請求一覧を、1行ずつ見比べている',
+	'各店や各部署から届く数字を、Excelにまとめ直している',
+	'そろわない書類を、メールと電話で催促している',
+	'FAXや写真で届く注文を、システムに入力している',
+	'作った人しか直せないExcelで、仕事が回っている',
 );
 
-/* 03 課題→解決の図式（課題カード／解決カードを1列としてペアで持つ） */
+/* 03 理由→解決の図式（理由カード／解決カードを1列としてペアで持つ） */
 $lp_pairs = array(
 	array(
 		'p_img'   => 'ico-p1.png',
-		'p_title' => '後任がいない',
-		'p_body'  => '後任の人材がいない。採用も派遣も退職日には間に合わない',
+		'p_title' => '変える時間がない',
+		'p_body'  => '「1回5分で終わるから」と続けるうちに、見直すきっかけがなくなる',
 		's_img'   => 'icon-solution-1.png',
-		's_title' => 'AI＋人で後任代行',
-		's_body'  => 'AIでできるだけ業務を圧縮しつつ、当社のAIパートナーが後任代行としてサポートします。',
+		's_title' => '設計はすべて当社が担当',
+		's_body'  => 'どの作業をどう任せるかの設計から、使い始めたあとの改善まで引き受けます。',
 	),
 	array(
 		'p_img'   => 'ico-p2.png',
-		'p_title' => '担当者しか知らない',
-		'p_body'  => '担当者以外やったことのない作業がたくさんある',
+		'p_title' => '手順を知る人が限られる',
+		'p_body'  => '慣れた人がやれば回るので、困っていることが周りから見えない',
 		's_img'   => 'icon-solution-2.png',
-		's_title' => 'ヒアリングとデータで補完',
-		's_body'  => '担当者へのヒアリング内容と過去のメールやチャットをもとに、明文化されていない業務を再現します。',
+		's_title' => 'ヒアリングとデータで見える化',
+		's_body'  => 'お話と、過去のメールやチャットをもとに、書き残されていない手順を整理します。',
 	),
 	array(
 		'p_img'   => 'ico-p3.png',
-		'p_title' => '引き継ぎ書がない',
-		'p_body'  => '急な休職や離職により、引き継ぎ書がない',
+		'p_title' => '書類や形式がバラバラ',
+		'p_body'  => '紙、Excel、メールが混ざっていて、結局は人が手で直すことになる',
 		's_img'   => 'icon-solution-3.png',
-		's_title' => 'AIが引き継ぎ書を作成',
-		's_body'  => '過去のデータからAIが回答するため、書類を読むことなく質問をするだけです。',
+		's_title' => 'AIが読み取り、下書きまで作成',
+		's_body'  => '形式の違う書類もAIが読み取ってまとめます。人は、確認と判断に集中できます。',
 	),
+);
+
+/* 03-3 AIでやると、こう変わる（想定例。実在のお客さまの事例ではない）
+   [ 手順, いままで, AIでやると, 人がやること ] */
+$lp_change = array(
+	array( '明細を集める', 'ネットバンキングから明細を落とし、Excelに貼る', '毎朝、AIが明細を取り込む', 'なし' ),
+	array( '照らし合わせる', '請求一覧と並べて、1行ずつ目で見て色を塗る', '金額と名義が合う入金を、AIが消し込む', 'なし' ),
+	array( '名義が違う入金', '「カ）ヤマダシヨウテン」がどの会社か、記憶で当てる', '過去の照合結果から、取引先の候補を出す', '候補を確かめる' ),
+	array( '金額が合わない入金', '電卓で組み合わせを探し、営業に聞いて回る', '組み合わせの候補と、差額の理由の候補を出す', 'どれで消し込むか決める' ),
+);
+
+/* 04-2 手作業が止まる日 */
+$lp_moments = array(
+	array( '担当者が急に休んだ日', '手順がその人の頭の中にしかなく、誰も代われない。' ),
+	array( '件数が急に増えた月', '1件5分が積み上がり、残業しても終わらない。' ),
+	array( '制度や取引先の形式が変わったとき', 'いままでの工夫が効かなくなり、やり方を一から考え直す。' ),
 );
 
 /* 06 ご利用の流れ（最終行のみ強調） */
 $lp_flow = array(
-	array( 'ご提案', 'AIに任せる業務、人が引き継ぐ業務に分けて進め方をご提案します。', false ),
+	array( '活用診断（無料）', 'くり返している作業をお聞きし、AIに任せられるものを見つけます。', false ),
+	array( 'ご提案', 'AIに任せる作業と、人が確認・判断する作業に分けて、進め方と費用をご提案します。', false ),
 	array( 'ご契約', '範囲と料金にご納得いただいたうえで開始します。ご契約は3ヶ月ごとの更新です。', false ),
-	array( 'ヒアリング', '前任者から業務の状況をお聞きします。資料の作成は不要です。', false ),
-	array( 'データ提供', 'チャットやメール、資料をお渡しいただき、AIに読み込ませます。', false ),
-	array( 'サービス利用開始', '引き継ぎ当日から、後任の方がそのままお使いいただけます。', true ),
+	array( '設計・データ提供', 'チャットやメール、資料をお渡しいただきます。AIの設定は当社が行います。', false ),
+	array( 'サービス利用開始', '普段の仕事の中で、そのままお使いいただけます。', true ),
 );
 
 /* 06-25 価格（$highlight はAIチャットのみ） */
@@ -158,7 +171,8 @@ $lp_plans = array(
 $lp_faq = array(
 	array( 'ITに詳しい担当者がいなくても使えますか。', '設計はすべて当社が行います。ご利用は、普段お使いのチャットに質問を書くだけです。' ),
 	array( '社内のやり取りを読ませることに不安があります。', '入力されたデータをAIの学習には使用しません。データはすべて国内で保管し、どの情報にアクセスできるかはチャンネル・フォルダ単位で制御します。' ),
-	array( '引き継ぎまで日数がありません。間に合いますか。', 'まず業務の洗い出しから着手し、優先度の高いものから順に引き継ぎます。残り日数に合わせて範囲を決めますので、まずはご相談ください。' ),
+	array( 'どの作業を任せられるか、まだ分かりません。', '決まっていなくても大丈夫です。無料の活用診断で、くり返している作業をお聞きし、AIに向いているものを一緒に見つけます。' ),
+	array( 'AIが間違えることはありませんか。', '間違えることはあります。そのため、判断に迷うものは人に確認を回し、最後に人が決める流れで設計します。' ),
 	array( '途中でやめることはできますか。', 'ご契約は3ヶ月ごとの更新です。満了日の2週間前までにお申し出いただければ、満了日で終了できます。期間の途中での解約はお受けしていません。ご相談・お見積もりは無料です。' ),
 );
 
@@ -248,15 +262,15 @@ $lp_corp = array(
 
 			<!-- container-type: 見出しの cqw 単位はこのテキスト列の幅を基準にする -->
 			<div style="flex:1 1 400px; min-width:0; container-type:inline-size">
-				<h1 style="margin:0; font-size:clamp(16px,6cqw,32px); line-height:1.62; font-weight:900; letter-spacing:-0.01em"><span style="background:#0F2961; color:#FFFFFF; padding:0.16em 0.26em; box-decoration-break:clone; -webkit-box-decoration-break:clone; white-space:nowrap">うまくいかない業務の引き継ぎ、</span><br><span style="background:#0F2961; color:#FFFFFF; padding:0.16em 0.26em; box-decoration-break:clone; -webkit-box-decoration-break:clone; white-space:nowrap">私たちにお任せください！</span></h1>
+				<h1 style="margin:0; font-size:clamp(16px,6cqw,32px); line-height:1.62; font-weight:900; letter-spacing:-0.01em"><span style="background:#0F2961; color:#FFFFFF; padding:0.16em 0.26em; box-decoration-break:clone; -webkit-box-decoration-break:clone; white-space:nowrap">毎月くり返すその作業、</span><br><span style="background:#0F2961; color:#FFFFFF; padding:0.16em 0.26em; box-decoration-break:clone; -webkit-box-decoration-break:clone; white-space:nowrap">AIに任せませんか。</span></h1>
 
 				<!-- 断定と解説を切り離すための余白。詰めないこと -->
 				<div style="height:clamp(48px,11vw,88px)" aria-hidden="true"></div>
 
-				<p style="margin:0; font-size:clamp(16px,4.3vw,22px); line-height:1.75; font-weight:500; color:#333333"><img src="<?php echo $u_img; ?>/logo-hikitsugiai.png" alt="かんたんAI" width="1000" height="250" style="height:1.5em; width:auto; vertical-align:-0.35em; margin-right:0.05em">は<span style="display:block; font-size:clamp(24px,8.8cqw,50px); font-weight:900; line-height:1.3; color:#333333; white-space:nowrap; letter-spacing:-0.01em; margin:0.1em 0">人よりも速く、正確に</span>知識と作業を引き継ぎます。</p>
+				<p style="margin:0; font-size:clamp(16px,4.3vw,22px); line-height:1.75; font-weight:500; color:#333333"><img src="<?php echo $u_img; ?>/logo-hikitsugiai.png" alt="かんたんAI" width="1000" height="250" style="height:1.5em; width:auto; vertical-align:-0.35em; margin-right:0.05em">なら<span style="display:block; font-size:clamp(24px,8.8cqw,50px); font-weight:900; line-height:1.3; color:#333333; white-space:nowrap; letter-spacing:-0.01em; margin:0.1em 0">AIを覚えなくていい。</span>転記も、照合も、集計も引き受けます。</p>
 
 				<div style="margin-top:clamp(32px,7vw,48px); display:flex; flex-direction:column; align-items:flex-start; gap:16px">
-					<a href="#form" class="lp-hv-navy" style="background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,18px); padding:20px 30px; border-radius:6px; box-shadow:0 10px 24px rgba(15,41,97,0.24); line-height:1.4">詳細な資料を請求する</a>
+					<a href="#form" class="lp-hv-navy" style="background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,18px); padding:20px 30px; border-radius:6px; box-shadow:0 10px 24px rgba(15,41,97,0.24); line-height:1.4">無料の活用診断を申し込む</a>
 				</div>
 			</div>
 
@@ -289,7 +303,7 @@ $lp_corp = array(
 	     ============================================================ -->
 	<section style="background:#EDF3FC">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(48px,10vw,96px) clamp(20px,5vw,40px)">
-			<h2 style="margin:0 0 clamp(28px,6vw,48px); font-size:clamp(24px,6.4vw,40px); line-height:1.45; font-weight:900; text-align:center">引き継ぎ、こうなっていませんか？</h2>
+			<h2 style="margin:0 0 clamp(28px,6vw,48px); font-size:clamp(20px,5.6vw,40px); line-height:1.45; font-weight:900; text-align:center"><span style="display:inline-block">こんな作業、</span><span style="display:inline-block">毎月続いていませんか？</span></h2>
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px">
 				<?php foreach ( $lp_problems as $i => $text ) : ?>
 					<div style="background:#FFFFFF; border:1px solid #DFE7F3; border-radius:8px; padding:24px; display:flex; gap:14px; align-items:flex-start">
@@ -302,13 +316,13 @@ $lp_corp = array(
 	</section>
 
 	<!-- ============================================================
-	     03 課題→解決の図式
+	     03 理由→解決の図式
 	     subgrid で「課題カード／矢印帯／解決カード」の高さを3列で揃える。
 	     スマホの1列表示でも各ペアは必ず隣接する。
 	     ============================================================ -->
 	<section id="approach" style="background:#FFFFFF; color:#333333; border-top:1px solid #DFE7F3; border-bottom:1px solid #DFE7F3">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
-			<h2 style="margin:0 0 clamp(32px,7vw,56px); <?php echo $s_h2; ?>; color:#333333">休・退職者の引き継ぎ問題は、<br>AIで解決できます。</h2>
+			<h2 style="margin:0 0 clamp(32px,7vw,56px); <?php echo $s_h2; ?>; color:#333333">手作業がなくならないのには、<br>理由があります。</h2>
 
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); grid-template-rows:auto auto auto; column-gap:clamp(16px,3vw,20px); row-gap:0">
 				<?php foreach ( $lp_pairs as $i => $pair ) : ?>
@@ -343,7 +357,7 @@ $lp_corp = array(
 	<section style="background:#E4ECF9; border-top:1px solid #C9D6EE; border-bottom:1px solid #C9D6EE">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
 			<h2 style="margin:0 0 14px; <?php echo $s_h2; ?>; color:#333333"><img src="<?php echo $u_img; ?>/logo-hikitsugiai.png" alt="かんたんAI" width="1000" height="250" loading="lazy" decoding="async" style="height:1.5em; width:auto; vertical-align:-0.34em; margin-right:0.06em">とは</h2>
-			<p style="margin:0 0 clamp(28px,6vw,44px); font-size:clamp(14px,3.9vw,17px); line-height:1.85; color:#333333; text-align:center">AIチャットとAI自動化アプリで知識と作業を引き受けます。</p>
+			<p style="margin:0 0 clamp(28px,6vw,44px); font-size:clamp(14px,3.9vw,17px); line-height:1.85; color:#333333; text-align:center">くり返す作業をAIに任せるサービスです。<br>「AIチャット」と「AI自動化アプリ」の2つで、毎日の仕事をかんたんにします。</p>
 
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:clamp(16px,3vw,24px)">
 
@@ -379,25 +393,25 @@ $lp_corp = array(
 					<p style="margin:0 0 18px; font-size:clamp(12.5px,3.4vw,14px); line-height:1.8; color:#5A6376">決めた手順どおりに、毎回自動で実行します。</p>
 					<div style="border-radius:8px; background:#FFFFFF; box-shadow:inset 0 0 0 1px #DFE7F3; padding:14px; overflow:hidden; display:flex; flex-direction:column; gap:0">
 						<div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:6px; background:#EDF3FC; box-shadow:inset 0 0 0 1px #DFE7F3">
-							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">スプレッドシートに新しい行が追加されたら</span>
+							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">銀行の入金明細が届いたら</span>
 							<span aria-hidden="true" style="flex:0 0 auto; width:16px; height:16px; border-radius:999px; background:#1F7A4D; animation:mockCheck 6s ease-out infinite; animation-delay:0.2s; display:block"></span>
 						</div>
 						<span aria-hidden="true" style="height:18px; width:1px; margin:0 auto; background:#BFCBDE; display:block"></span>
 						<div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:6px; background:#EDF3FC; box-shadow:inset 0 0 0 1px #DFE7F3">
-							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">条件で振り分ける（担当部署ごと）</span>
+							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">請求一覧と照らし合わせる</span>
 							<span aria-hidden="true" style="flex:0 0 auto; width:16px; height:16px; border-radius:999px; background:#1F7A4D; animation:mockCheck 6s ease-out infinite; animation-delay:0.8s; display:block"></span>
 						</div>
 						<span aria-hidden="true" style="height:18px; width:1px; margin:0 auto; background:#BFCBDE; display:block"></span>
 						<div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:6px; background:#EDF3FC; box-shadow:inset 0 0 0 1px #DFE7F3">
-							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">AIが内容を要約する</span>
+							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">合わない入金だけを抜き出す</span>
 							<span aria-hidden="true" style="flex:0 0 auto; width:16px; height:16px; border-radius:999px; background:#1F7A4D; animation:mockCheck 6s ease-out infinite; animation-delay:1.4s; display:block"></span>
 						</div>
 						<span aria-hidden="true" style="height:18px; width:1px; margin:0 auto; background:#BFCBDE; display:block"></span>
 						<div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:6px; background:#F1F5FD; box-shadow:inset 0 0 0 1px #A9BCE0">
-							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">担当チャンネルに通知する</span>
+							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">担当者に確認を依頼する</span>
 							<span aria-hidden="true" style="flex:0 0 auto; width:16px; height:16px; border-radius:999px; background:#1F7A4D; animation:mockCheck 6s ease-out infinite; animation-delay:2s; display:block"></span>
 						</div>
-						<p style="margin:14px 0 0; font-size:11px; line-height:1.6; color:#79839A; animation:mockIn 6s ease-out infinite; animation-delay:2.5s">実行完了 0.8秒</p>
+						<p style="margin:14px 0 0; font-size:11px; line-height:1.6; color:#79839A; animation:mockIn 6s ease-out infinite; animation-delay:2.5s">実行完了</p>
 					</div>
 				</div>
 
@@ -406,9 +420,36 @@ $lp_corp = array(
 	</section>
 
 	<!-- ============================================================
+	     03-3 AIでやると、こう変わる（想定例）
+	     ============================================================ -->
+	<section style="background:#FFFFFF">
+		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
+			<h2 style="margin:0 0 14px; <?php echo $s_h2; ?>">AIでやると、こう変わります</h2>
+			<p style="margin:0 0 clamp(28px,6vw,44px); font-size:clamp(14px,3.9vw,17px); line-height:1.85; text-align:center">例：従業員30人の食品卸で、経理担当が月末に行う入金の確認</p>
+			<div style="display:flex; flex-direction:column; gap:clamp(14px,3vw,20px)">
+				<?php foreach ( $lp_change as $i => $row ) : ?>
+					<div style="background:#FFFFFF; box-shadow:inset 0 0 0 1px #D3DDEC; border-radius:10px; padding:clamp(18px,4vw,28px)">
+						<h3 style="margin:0 0 14px; font-size:clamp(15px,4.2vw,18px); font-weight:900; line-height:1.6; color:#0F2961"><?php echo (int) $i + 1; ?>. <?php echo htmlspecialchars( $row[0], ENT_QUOTES ); ?></h3>
+						<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:10px">
+							<?php foreach ( array( 'いままで', 'AIでやると', '人がやること' ) as $k => $label ) : ?>
+								<div style="border-radius:8px; padding:clamp(14px,3vw,18px); <?php echo 1 === $k ? 'background:#DCE8FA; box-shadow:inset 0 0 0 1.5px #0F2961' : 'background:#EFF1F4'; ?>">
+									<p style="margin:0 0 6px; font-size:12px; font-weight:700; letter-spacing:0.08em; color:<?php echo 1 === $k ? '#0F2961' : '#5A6376'; ?>"><?php echo $label; ?></p>
+									<p style="margin:0; font-size:clamp(13.5px,3.7vw,15px); line-height:1.8"><?php echo htmlspecialchars( $row[ $k + 1 ], ENT_QUOTES ); ?></p>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<p style="margin:18px 0 0; font-size:clamp(12px,3.2vw,13.5px); line-height:1.8; color:#5A6376; text-align:center">※よくある業務をもとにした想定例です。実際のお客さまの事例ではありません。</p>
+		</div>
+	</section>
+
+	<!-- ============================================================
 	     04 サービスの特長（図解はすべてHTML/CSS。画像ではない）
 	     ============================================================ -->
-	<section style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
+	<section style="background:#FFFFFF; border-top:1px solid #DFE7F3">
+		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
 		<h2 style="margin:0 0 clamp(36px,8vw,64px); <?php echo $s_h2; ?>">サービスの特長</h2>
 
 		<div style="display:flex; flex-direction:column; gap:clamp(36px,8vw,64px)">
@@ -416,8 +457,8 @@ $lp_corp = array(
 			<!-- 特長1：業務データをAIデータベースに -->
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(20px,4vw,40px); align-items:center">
 				<div>
-					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">前任者が使用した業務データをAIデータベースとして保存</h3>
-					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">TeamsやSlackなどのビジネスチャットやメール、オフィス文書を一括保存してチャットにします。</p>
+					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">社内のやり取りを、聞けば答えるAIに</h3>
+					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">TeamsやSlackなどのビジネスチャット、メール、オフィス文書をAIデータベースに保存します。探さなくても、質問すれば答えが返ってきます。</p>
 				</div>
 				<div aria-hidden="true" style="border-radius:10px; background:#F4F8FD; box-shadow:inset 0 0 0 1px #D3DDEC; aspect-ratio:16/10; display:flex; align-items:center; gap:clamp(10px,2.4vw,20px); padding:clamp(16px,3.4vw,28px)">
 					<div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:clamp(7px,1.6vw,11px)">
@@ -452,15 +493,15 @@ $lp_corp = array(
 				</div>
 			</div>
 
-			<!-- 特長2：前任者は打ち合わせをするだけ -->
+			<!-- 特長2：現場は打ち合わせをするだけ -->
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(20px,4vw,40px); align-items:center">
 				<div>
-					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">前任者は打ち合わせをするだけ</h3>
-					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">一番面倒で大変なのは、前任者が業務を可視化・構造化して資料にするところ。AIとデータで私たちが可視化します。</p>
+					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">現場の方は、打ち合わせをするだけ</h3>
+					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">一番手間がかかるのは、いまの作業を整理して資料にするところ。お話とデータをもとに、当社がAIで見える化します。</p>
 				</div>
 				<div aria-hidden="true" style="border-radius:10px; background:#F4F8FD; box-shadow:inset 0 0 0 1px #D3DDEC; aspect-ratio:16/10; display:flex; flex-direction:column; gap:clamp(10px,2.2vw,16px); padding:clamp(16px,3.4vw,28px)">
 					<div style="position:relative; background:#FFFFFF; box-shadow:inset 0 0 0 1px #DFE7F3; border-radius:6px; padding:clamp(10px,2.2vw,15px) clamp(11px,2.4vw,16px); overflow:hidden">
-						<p style="margin:0 0 7px; font-size:clamp(9px,2vw,11.5px); font-weight:700; color:#79839A">前任者による資料作成</p>
+						<p style="margin:0 0 7px; font-size:clamp(9px,2vw,11.5px); font-weight:700; color:#79839A">現場での資料作成</p>
 						<span style="display:block; height:3px; border-radius:2px; background:#E8ECF2; margin-bottom:4px"></span>
 						<span style="display:block; height:3px; width:76%; border-radius:2px; background:#E8ECF2; margin-bottom:4px"></span>
 						<span style="display:block; height:3px; width:58%; border-radius:2px; background:#E8ECF2"></span>
@@ -493,8 +534,8 @@ $lp_corp = array(
 			<!-- 特長3：月次・年次の作業も忘れずに -->
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(20px,4vw,40px); align-items:center">
 				<div>
-					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">月次や年次の作業も忘れずに実施</h3>
-					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">後任者が忘れがちな期間が空く定常業務もAIが覚えて自動で実行します。</p>
+					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">月次や年次の作業も忘れずに実行</h3>
+					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">間が空いて忘れがちな作業も、AIが覚えて期日どおりに実行します。</p>
 				</div>
 				<div aria-hidden="true" style="border-radius:10px; background:#F4F8FD; box-shadow:inset 0 0 0 1px #D3DDEC; aspect-ratio:16/10; display:flex; flex-direction:column; gap:clamp(8px,1.8vw,12px); padding:clamp(16px,3.4vw,28px)">
 					<div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
@@ -526,7 +567,7 @@ $lp_corp = array(
 			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(20px,4vw,40px); align-items:center">
 				<div>
 					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,23px); font-weight:900; line-height:1.6">AIなのに安心の定額制</h3>
-					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">後任者の方が安心して必要なだけ使っていただけます。</p>
+					<p style="margin:0; font-size:clamp(14px,3.8vw,16px); line-height:1.95; color:#5A6376">使った量で料金が変わらないので、必要なだけお使いいただけます。</p>
 				</div>
 				<div aria-hidden="true" style="border-radius:10px; background:#F4F8FD; box-shadow:inset 0 0 0 1px #D3DDEC; aspect-ratio:16/10; display:flex; flex-direction:column; gap:clamp(10px,2.2vw,16px); padding:clamp(16px,3.4vw,28px)">
 					<div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px">
@@ -559,18 +600,35 @@ $lp_corp = array(
 			</div>
 
 		</div>
+		</div>
 	</section>
 
 	<!-- ============================================================
-	     05 資料ダウンロード（唯一の反転面）
+	     04-2 手作業が止まる日
+	     ============================================================ -->
+	<section style="background:#EDF3FC; border-top:1px solid #DFE7F3">
+		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
+			<h2 style="margin:0 0 clamp(28px,6vw,48px); <?php echo $s_h2; ?>"><span style="display:inline-block">手作業は、</span><span style="display:inline-block">ある日急に回らなくなります</span></h2>
+			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:14px">
+				<?php foreach ( $lp_moments as $row ) : ?>
+					<div style="background:#FFFFFF; border:1px solid #DFE7F3; border-radius:8px; padding:24px">
+						<h3 style="margin:0 0 10px; font-size:clamp(15px,4.2vw,18px); font-weight:700; line-height:1.6; color:#0F2961"><?php echo htmlspecialchars( $row[0], ENT_QUOTES ); ?></h3>
+						<p style="margin:0; font-size:clamp(13.5px,3.7vw,15px); line-height:1.85; color:#5A6376"><?php echo htmlspecialchars( $row[1], ENT_QUOTES ); ?></p>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<p style="margin:clamp(24px,5vw,36px) 0 0; font-size:clamp(14px,3.9vw,17px); font-weight:700; line-height:1.85; text-align:center"><span style="display:inline-block">まだ回っているうちに、</span><span style="display:inline-block">任せられる作業から見直しませんか。</span></p>
+		</div>
+	</section>
+
+	<!-- ============================================================
+	     05 活用診断の案内（唯一の反転面）
 	     ============================================================ -->
 	<section id="materials" style="background:#0F2961; color:#FFFFFF">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(48px,9vw,88px) clamp(20px,5vw,40px)">
 			<div style="text-align:center">
-				<h2 style="margin:0 0 clamp(24px,5vw,36px); font-size:clamp(20px,5.2vw,30px); line-height:1.6; font-weight:900; color:#FFFFFF">特長や進め方がわかる資料はこちら</h2>
-				<!-- 資料PDFを用意したら href を差し替える -->
-				<a href="#form" class="lp-hv-navy-pale" style="display:inline-block; background:#FFFFFF; color:#0F2961; font-weight:700; font-size:clamp(15px,4vw,17px); padding:19px 34px; border-radius:6px; line-height:1.4">詳細な資料を請求する</a>
-				<p style="margin:clamp(18px,4vw,24px) 0 0"><a href="#form" class="lp-hv-white" style="font-size:clamp(13px,3.5vw,14.5px); color:#C6D3EA; border-bottom:1px solid #4A6394; padding-bottom:2px">お問い合わせ</a></p>
+				<h2 style="margin:0 0 clamp(24px,5vw,36px); font-size:clamp(20px,5.2vw,30px); line-height:1.6; font-weight:900; color:#FFFFFF"><span style="display:inline-block">どの作業を任せられるか、</span><span style="display:inline-block">無料で診断します</span></h2>
+				<a href="#form" class="lp-hv-navy-pale" style="display:inline-block; background:#FFFFFF; color:#0F2961; font-weight:700; font-size:clamp(15px,4vw,17px); padding:19px 34px; border-radius:6px; line-height:1.4">無料の活用診断を申し込む</a>
 			</div>
 		</div>
 	</section>
@@ -590,57 +648,6 @@ $lp_corp = array(
 					<p style="<?php echo $s_flow_desc; ?>; color:<?php echo $step[2] ? '#333333' : '#5A6376'; ?>"><?php echo htmlspecialchars( $step[1], ENT_QUOTES ); ?></p>
 				</div>
 			<?php endforeach; ?>
-		</div>
-	</section>
-
-	<!-- ============================================================
-	     06-2 お客様事例
-	     ============================================================ -->
-	<section style="border-top:1px solid #DFE7F3; background:#EDF3FC">
-		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
-			<h2 style="margin:0 0 clamp(32px,7vw,56px); <?php echo $s_h2; ?>">お客様事例</h2>
-
-			<div style="display:flex; flex-direction:column; gap:clamp(20px,4vw,32px)">
-
-				<div style="background:#FFFFFF; box-shadow:inset 0 0 0 1px #D3DDEC; border-radius:10px; padding:clamp(24px,5vw,40px)">
-					<p style="margin:0 0 10px; font-size:clamp(11.5px,3.1vw,13px); font-weight:700; letter-spacing:0.12em; color:#0F2961">事例 01</p>
-					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,24px); font-weight:900; line-height:1.6">採用も派遣も時間がかかりすぎて間に合わない</h3>
-					<!-- max-width は付けないこと（中途半端な位置で折り返す） -->
-					<p style="margin:0 0 clamp(22px,4.6vw,32px); font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#5A6376">会社規程では退職前通知は1ヶ月なので、外部人材を探すのは時間的に無理がありました。</p>
-					<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:clamp(14px,3vw,20px)">
-						<div style="background:#EFF1F4; box-shadow:inset 0 0 0 1px #DCE0E7; border-radius:8px; padding:clamp(20px,4.4vw,28px)">
-							<p style="margin:0 0 14px; font-size:clamp(12px,3.2vw,13.5px); font-weight:700; letter-spacing:0.1em; color:#79839A">導入前</p>
-							<p style="margin:0 0 16px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#5A6376">退職が決まってから後任を探すも、<strong style="font-weight:700; color:#333333">採用は最低3ヶ月、派遣でも1ヶ月かかり、</strong>引継書で一時的に同僚が業務を肩代わりしていた。</p>
-							<p style="margin:0; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#5A6376">引継書だけではカバーできず、後任が入ったときは前任者に聞くことはできず、<strong style="font-weight:700; color:#333333">同僚社員の業務負荷も高くなる。</strong></p>
-						</div>
-						<div style="background:#DCE8FA; box-shadow:inset 0 0 0 1.5px #0F2961; border-radius:8px; padding:clamp(20px,4.4vw,28px)">
-							<p style="margin:0 0 14px; font-size:clamp(12px,3.2vw,13.5px); font-weight:700; letter-spacing:0.1em; color:#0F2961">導入後</p>
-							<p style="margin:0 0 16px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#333333">当社ヒアリングで、前任者は<strong style="font-weight:700">退職日ぎりぎりまで通常業務を行なっており</strong>、引き継ぎ時間がほとんどないことが原因と特定した。</p>
-							<p style="margin:0; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#333333">前任者が使う業務データをAI化しながら、業務内容をヒアリング。<strong style="font-weight:700">通常業務と並行してかんたんAIの試運転</strong>を実施し、3ヶ月後に決まった後任社員が運用開始。</p>
-						</div>
-					</div>
-				</div>
-
-				<div style="background:#FFFFFF; box-shadow:inset 0 0 0 1px #D3DDEC; border-radius:10px; padding:clamp(24px,5vw,40px)">
-					<p style="margin:0 0 10px; font-size:clamp(11.5px,3.1vw,13px); font-weight:700; letter-spacing:0.12em; color:#0F2961">事例 02</p>
-					<h3 style="margin:0 0 14px; font-size:clamp(17px,4.6vw,24px); font-weight:900; line-height:1.6">現場の業務過多で連鎖退職になり管理職が現場に</h3>
-					<p style="margin:0 0 clamp(22px,4.6vw,32px); font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#5A6376">後任不在で現場社員が引き継ぎ業務も兼務することで、労働環境が悪化し、組織が崩壊の危機にありました。</p>
-					<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:clamp(14px,3vw,20px)">
-						<div style="background:#EFF1F4; box-shadow:inset 0 0 0 1px #DCE0E7; border-radius:8px; padding:clamp(20px,4.4vw,28px)">
-							<p style="margin:0 0 14px; font-size:clamp(12px,3.2vw,13.5px); font-weight:700; letter-spacing:0.1em; color:#79839A">導入前</p>
-							<p style="margin:0 0 16px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#5A6376">業界的に離職率が高く、<strong style="font-weight:700; color:#333333">常に人員の補填が間に合っておらず</strong>、現場社員が肩代わりすることが続いていた。</p>
-							<p style="margin:0; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#5A6376">有給休暇を入れると引き継ぎ期間は約1週間でほぼ引き継ぎはなし。信頼関係の欠如からお客様からはのクレームは増え、<strong style="font-weight:700; color:#333333">現場か疲弊し退職者が続出しました。</strong></p>
-						</div>
-						<div style="background:#DCE8FA; box-shadow:inset 0 0 0 1.5px #0F2961; border-radius:8px; padding:clamp(20px,4.4vw,28px)">
-							<p style="margin:0 0 14px; font-size:clamp(12px,3.2vw,13.5px); font-weight:700; letter-spacing:0.1em; color:#0F2961">導入後</p>
-							<p style="margin:0 0 16px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#333333">退職者のデータを預けると、<strong style="font-weight:700">まるで退職者と会話しているようなチャット</strong>が利用できる。</p>
-							<p style="margin:0 0 16px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#333333">退職代行で即日退職があっても、過去の情報をもとにお客様に確認できるため、<strong style="font-weight:700">信頼関係が維持できた。</strong></p>
-							<p style="margin:0; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.95; color:#333333">一番のメリットは、社員の精神衛生環境が向上したことで<strong style="font-weight:700">直近の離職数が0である。</strong></p>
-						</div>
-					</div>
-				</div>
-
-			</div>
 		</div>
 	</section>
 
@@ -716,10 +723,10 @@ $lp_corp = array(
 	     ============================================================ -->
 	<section id="form" style="background:#0C1E3F; color:#FFFFFF">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px); text-align:center">
-			<h2 style="margin:0; font-size:clamp(22px,5.6vw,40px); line-height:1.45; font-weight:900; color:#FFFFFF">うまくいかない業務の引き継ぎ、<br>私たちにお任せください！</h2>
+			<h2 style="margin:0; font-size:clamp(22px,5.6vw,40px); line-height:1.45; font-weight:900; color:#FFFFFF">毎月くり返すその作業、<br>AIに任せませんか。</h2>
 			<div style="height:clamp(40px,9vw,72px)" aria-hidden="true"></div>
-			<p style="margin:0; font-size:clamp(15px,4.2vw,20px); line-height:1.9; color:#C6D3EA; font-weight:500">かんたんAIは人よりも速く、正確に<br>知識と作業を引き継ぎます。</p>
-			<p style="margin:clamp(20px,4.5vw,32px) 0 0; font-size:clamp(14px,3.9vw,16px); line-height:1.9; color:#FFFFFF; font-weight:700">資料請求・お問い合わせ（無料）<br>会社名・お名前・メールだけで送れます。</p>
+			<p style="margin:0; font-size:clamp(15px,4.2vw,20px); line-height:1.9; color:#C6D3EA; font-weight:500">任せたい作業が決まっていなくても大丈夫です。<br>無料の活用診断で、一緒に見つけます。</p>
+			<p style="margin:clamp(20px,4.5vw,32px) 0 0; font-size:clamp(14px,3.9vw,16px); line-height:1.9; color:#FFFFFF; font-weight:700">活用診断・お問い合わせ（無料）<br>会社名・お名前・メールだけで送れます。</p>
 
 			<?php if ( '' !== $lp_form_html ) : ?>
 
@@ -763,13 +770,14 @@ $lp_corp = array(
 				</div>
 
 				<div style="display:flex; flex-direction:column; gap:8px">
-					<label for="lp-timing" style="<?php echo $s_field_label; ?>">引き継ぎ予定時期 <span style="color:#5A6376">任意</span></label>
-					<select id="lp-timing" name="timing" style="<?php echo $s_field; ?>">
+					<label for="lp-task" style="<?php echo $s_field_label; ?>">気になっている作業 <span style="color:#5A6376">任意</span></label>
+					<select id="lp-task" name="task" style="<?php echo $s_field; ?>">
 						<option value="">選択してください</option>
-						<option value="1m">1ヶ月以内</option>
-						<option value="3m">3ヶ月以内</option>
-						<option value="6m">半年以内</option>
-						<option value="undecided">未定</option>
+						<option value="transcribe">転記・入力</option>
+						<option value="check">照合・確認</option>
+						<option value="report">集計・報告</option>
+						<option value="remind">催促・連絡</option>
+						<option value="undecided">まだ決まっていない</option>
 					</select>
 				</div>
 
@@ -777,8 +785,8 @@ $lp_corp = array(
 					<span style="<?php echo $s_field_label; ?>; display:block; margin-bottom:8px">ご希望</span>
 					<?php
 					$lp_requests = array(
-						'lp-request-doc'  => 'サービス紹介資料が欲しい',
-						'lp-request-talk' => '話を聞いてみたい',
+						'lp-request-shindan' => '無料の活用診断を受けたい',
+						'lp-request-talk'    => '話を聞いてみたい',
 					);
 					$lp_first = true;
 					foreach ( $lp_requests as $rid => $rlabel ) :
@@ -798,21 +806,17 @@ $lp_corp = array(
 					<span><a href="<?php echo $u_privacy; ?>" target="_blank" rel="noopener">個人情報保護方針</a>に同意する<span style="white-space:nowrap">（必須）</span></span>
 				</label>
 
-				<button type="submit" class="lp-hv-navy" style="width:100%; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,18px); padding:20px; border:none; border-radius:6px; cursor:pointer; min-height:56px">資料請求・お問い合わせを送信する</button>
-				<p style="margin:0; font-size:12.5px; line-height:1.8; color:#5A6376">資料は送信後すぐにご覧いただけます。ご相談には2営業日以内にメールでご返信します。しつこい営業はしません。</p>
+				<button type="submit" class="lp-hv-navy" style="width:100%; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,18px); padding:20px; border:none; border-radius:6px; cursor:pointer; min-height:56px">この内容で申し込む</button>
+				<p style="margin:0; font-size:12.5px; line-height:1.8; color:#5A6376">2営業日以内にメールでご返信します。しつこい営業はしません。</p>
 			</form>
 
 			<?php endif; ?>
 
-			<!-- 送信完了後の資料ダウンロード。既定は非表示で、CF7の wpcf7mailsent を
-			     受けてページ下部のスクリプトが hidden を外す。
-			     CF7の「送信に成功しました」メッセージは innerText で描画されるため
-			     リンクを仕込めない。その代わりにこのブロックを出す。 -->
+			<!-- 送信完了のお礼。既定は非表示で、CF7の wpcf7mailsent を
+			     受けてページ下部のスクリプトが hidden を外す。 -->
 			<div id="lp-form-done" hidden style="margin:clamp(28px,6vw,44px) auto 0; max-width:640px; text-align:left; background:#FFFFFF; color:#333333; border-radius:10px; padding:clamp(24px,5vw,36px)">
 				<p style="margin:0 0 10px; font-size:clamp(16px,4.3vw,19px); line-height:1.6; font-weight:900; color:#0F2961">お問い合わせありがとうございます。</p>
-				<p style="margin:0 0 clamp(20px,4.4vw,28px); font-size:clamp(13.5px,3.7vw,15px); line-height:1.95">担当より2営業日以内にご連絡いたします。<br>サービス紹介資料は下のボタンからすぐにご覧いただけます。</p>
-				<a href="<?php echo $u_pdf; ?>" class="lp-hv-navy" target="_blank" rel="noopener" style="display:block; text-align:center; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(15px,4vw,17px); padding:18px 20px; border-radius:6px; line-height:1.4">かんたんAI ご説明資料をダウンロード（PDF）</a>
-				<p style="margin:12px 0 0; font-size:12.5px; line-height:1.8; color:#5A6376">※ 同じリンクを自動返信メールでもお送りしています。</p>
+				<p style="margin:0; font-size:clamp(13.5px,3.7vw,15px); line-height:1.95">担当より2営業日以内にご連絡いたします。</p>
 			</div>
 		</div>
 	</section>
@@ -942,7 +946,7 @@ $lp_corp = array(
 	     ============================================================ -->
 	<div class="lp-sticky-cta" style="position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(255,255,255,0.97); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border-top:1px solid #D3DDEC; padding:12px clamp(16px,5vw,40px) calc(12px + env(safe-area-inset-bottom))">
 		<div style="max-width:1080px; margin:0 auto">
-			<a href="#form" class="lp-hv-navy" style="display:block; text-align:center; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(14.5px,3.9vw,17px); padding:17px 20px; border-radius:6px; line-height:1.4">詳細な資料を請求する</a>
+			<a href="#form" class="lp-hv-navy" style="display:block; text-align:center; background:#0F2961; color:#FFFFFF; font-weight:700; font-size:clamp(14.5px,3.9vw,17px); padding:17px 20px; border-radius:6px; line-height:1.4">無料の活用診断を申し込む</a>
 		</div>
 	</div>
 
@@ -989,7 +993,7 @@ $lp_corp = array(
 	update();
 })();
 
-/* 送信成功時に資料ダウンロードのブロックを出す。
+/* 送信成功時にお礼のブロックを出す。
      wpcf7mailsent は CF7 が document まで bubble させるカスタムイベント。
      CF7が無い環境（tools/ のプレビュー）では単に何も起きない。 */
 (function () {

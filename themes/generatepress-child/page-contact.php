@@ -117,24 +117,6 @@ add_action( 'wp_head', function() {
 		text-align: center;
 		color: #4a4a6a;
 	}
-	.cp-done {
-		margin-top: 24px;
-		padding: 24px;
-		background: #fff;
-		border: 1px solid #e0e7ff;
-		border-radius: 12px;
-		text-align: center;
-	}
-	.cp-done p { margin: 0 0 14px; font-size: .95rem; line-height: 1.7; }
-	.cp-done a {
-		display: inline-block;
-		padding: 14px 28px;
-		border-radius: 50px;
-		background: #1a56db;
-		color: #fff;
-		font-weight: 700;
-		text-decoration: none;
-	}
 	.cf7-label .wpcf7-form-control-wrap {
 		display: block;
 		margin-top: 8px;
@@ -361,10 +343,6 @@ get_header();
 
 			<div class="cp-form-box">
 				<?php echo do_shortcode('[contact-form-7 id="19"]'); ?>
-				<div id="cp-done" class="cp-done" hidden>
-					<p>サービス紹介資料は、こちらからすぐにご覧いただけます。</p>
-					<a href="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/docs/hikitsugi-ai-service-guide.pdf' ); ?>" target="_blank" rel="noopener">資料を見る（PDF）</a>
-				</div>
 			</div>
 		</div>
 	</section>
@@ -398,8 +376,7 @@ get_header();
 
 <script>
 /* 補助金診断や記事から来たとき、分かっている内容を先に入れておく。
-     ?from=shindan&area=地域&purpose=目的 … 用件と相談内容に入れる
-     ?want=doc                            … 用件を「資料だけほしい」にする */
+     ?from=shindan&area=地域&purpose=目的 … 用件と相談内容に入れる */
 (function () {
 	var form = document.querySelector('.cp-form-box form.wpcf7-form');
 	if (!form) return;
@@ -423,17 +400,7 @@ get_header();
 		if (clean('area')) lines.push('地域：' + clean('area'));
 		if (clean('purpose')) lines.push('目的：' + clean('purpose'));
 		if (message && !message.value) message.value = lines.join('\n') + '\n';
-	} else if (params.get('want') === 'doc') {
-		choose('資料だけほしい');
 	}
-
-	/* 送信後、取材・パートナー以外の用件なら資料のリンクを出す */
-	document.addEventListener('wpcf7mailsent', function (e) {
-		var sent = (e.detail.inputs || []).filter(function (i) { return i.name === 'inquiry-type'; })[0];
-		if (sent && /話を聞きたい|導入の相談|資料/.test(sent.value)) {
-			document.getElementById('cp-done').hidden = false;
-		}
-	});
 })();
 </script>
 
