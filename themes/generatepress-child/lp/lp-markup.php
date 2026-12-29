@@ -275,7 +275,7 @@ $lp_corp = array(
 			</div>
 
 			<div style="flex:1.25 1 420px; min-width:0">
-				<img src="<?php echo $u_img; ?>/schreen.png" alt="かんたんAIが過去のやり取りをもとに質問に答えている画面" width="1920" height="1080" fetchpriority="high" decoding="async" style="width:100%; height:auto; display:block">
+				<img src="<?php echo $u_img; ?>/schreen.png?v=20261229" alt="かんたんAIが過去のやり取りをもとに質問に答えている画面" width="1920" height="1080" fetchpriority="high" decoding="async" style="width:100%; height:auto; display:block">
 			</div>
 
 		</div>
