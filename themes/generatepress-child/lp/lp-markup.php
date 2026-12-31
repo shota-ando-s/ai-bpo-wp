@@ -352,45 +352,59 @@ $lp_corp = array(
 	</section>
 
 	<!-- ============================================================
-	     03-2 かんたんAIとは（動くモック2点。すべてHTML/CSSで描画）
+	     03-2 かんたんAIとは（導入前 → AI自動化アプリ → 導入後。図はすべてHTML/CSS/SVGで描画）
 	     ============================================================ -->
 	<section style="background:#E4ECF9; border-top:1px solid #C9D6EE; border-bottom:1px solid #C9D6EE">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
 			<h2 style="margin:0 0 14px; <?php echo $s_h2; ?>; color:#333333"><img src="<?php echo $u_img; ?>/logo-hikitsugiai.png" alt="かんたんAI" width="1000" height="250" loading="lazy" decoding="async" style="height:1.5em; width:auto; vertical-align:-0.34em; margin-right:0.06em">とは</h2>
-			<p style="margin:0 0 clamp(28px,6vw,44px); font-size:clamp(14px,3.9vw,17px); line-height:1.85; color:#333333; text-align:center">くり返す作業をAIに任せるサービスです。<br>「AIチャット」と「AI自動化アプリ」の2つで、毎日の仕事をかんたんにします。</p>
+			<p style="margin:0 0 clamp(28px,6vw,44px); font-size:clamp(14px,3.9vw,17px); line-height:1.85; color:#333333; text-align:center">くり返す作業をAIに任せるサービスです。<br>業務の整理から、AI自動化アプリの作成、動かしたあとの改善まで続けて支えます。</p>
 
-			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:clamp(16px,3vw,24px)">
-
-				<!-- AIチャット -->
-				<div style="border-radius:10px; box-shadow:inset 0 0 0 1px #C9D6EE; padding:clamp(20px,4.5vw,28px); background:#FFFFFF">
-					<p style="margin:0 0 6px; font-size:clamp(15px,4.2vw,18px); font-weight:700">AIチャット</p>
-					<p style="margin:0 0 18px; font-size:clamp(12.5px,3.4vw,14px); line-height:1.8; color:#5A6376">過去のやり取りをもとに、聞けば答えます。</p>
-					<div style="border-radius:8px; background:#FFFFFF; box-shadow:inset 0 0 0 1px #DFE7F3; padding:14px; overflow:hidden">
-						<div style="display:flex; justify-content:flex-end; margin-bottom:12px">
-							<span style="max-width:82%; background:#E8EFFB; color:#333333; border-radius:8px; padding:9px 12px; font-size:12px; line-height:1.65; animation:mockIn 6s ease-out infinite; animation-delay:0s">株式会社ふえんさまとの契約金額の経緯を教えてください。</span>
-						</div>
-						<div style="display:flex; gap:9px; align-items:flex-start">
-							<span style="flex:0 0 auto; width:24px; height:24px; border-radius:999px; background:#0F2961; display:block"></span>
-							<div style="flex:1 1 0; min-width:0; position:relative; display:flex; flex-direction:column; gap:7px">
-								<!-- 入力中インジケーターは absolute。通常フローに置くと表示・非表示で枠がガタつく -->
-								<span aria-hidden="true" style="position:absolute; left:0; top:2px; display:flex; gap:4px; align-items:center; height:14px; animation:mockDots 6s linear infinite">
-									<span style="width:5px; height:5px; border-radius:999px; background:#A9BCE0; display:block"></span>
-									<span style="width:5px; height:5px; border-radius:999px; background:#A9BCE0; display:block"></span>
-									<span style="width:5px; height:5px; border-radius:999px; background:#A9BCE0; display:block"></span>
-								</span>
-								<span style="font-size:12px; line-height:1.65; font-weight:700; animation:mockIn 6s ease-out infinite; animation-delay:1.1s">以下のように整理しました。</span>
-								<span style="font-size:11.5px; line-height:1.7; color:#5A6376; animation:mockIn 6s ease-out infinite; animation-delay:1.5s">・ご提案（2024年11月下旬）<br>月額のご提案を提示</span>
-								<span style="font-size:11.5px; line-height:1.7; color:#5A6376; animation:mockIn 6s ease-out infinite; animation-delay:1.9s">・ご調整（2024年12月上旬）<br>支援範囲と支払条件を再相談</span>
-								<span style="font-size:11.5px; line-height:1.7; color:#5A6376; animation:mockIn 6s ease-out infinite; animation-delay:2.3s">・契約締結（2024年12月15日）<br>翌月よりプロジェクト開始</span>
-							</div>
-						</div>
-					</div>
+			<?php
+			/* 左右の図。SVG は 64x48。色はモックに合わせる（紺＝選ばれた・決まったもの、淡色＝それ以外、緑＝動いているもの） */
+			$about_before = array(
+				'title' => '導入前の整理',
+				'lead'  => 'AIに任せる業務と手順を決めます。',
+				'steps' => array(
+					array( '業務全体の整理', '<rect x="4" y="5" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="24" y="5" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="44" y="5" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="4" y="19" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="24" y="19" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="44" y="19" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="4" y="33" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="24" y="33" width="16" height="10" rx="2" fill="#A9BCE0"/><rect x="44" y="33" width="16" height="10" rx="2" fill="#A9BCE0"/>' ),
+					array( 'AI化業務の選定', '<rect x="4" y="5" width="16" height="10" rx="2" fill="#D3DDEC"/><rect x="24" y="5" width="16" height="10" rx="2" fill="#0F2961"/><rect x="44" y="5" width="16" height="10" rx="2" fill="#D3DDEC"/><rect x="4" y="19" width="16" height="10" rx="2" fill="#D3DDEC"/><rect x="24" y="19" width="16" height="10" rx="2" fill="#D3DDEC"/><rect x="44" y="19" width="16" height="10" rx="2" fill="#0F2961"/><rect x="4" y="33" width="16" height="10" rx="2" fill="#0F2961"/><rect x="24" y="33" width="16" height="10" rx="2" fill="#D3DDEC"/><rect x="44" y="33" width="16" height="10" rx="2" fill="#D3DDEC"/>' ),
+					array( '業務フローの見える化', '<path d="M18 24H46M32 24V38H46M32 24V10H46" fill="none" stroke="#A9BCE0" stroke-width="2"/><rect x="4" y="18" width="18" height="12" rx="2" fill="#0F2961"/><rect x="44" y="4" width="16" height="11" rx="2" fill="#5B84C9"/><rect x="44" y="18.5" width="16" height="11" rx="2" fill="#5B84C9"/><rect x="44" y="33" width="16" height="11" rx="2" fill="#5B84C9"/>' ),
+				),
+			);
+			$about_after  = array(
+				'title' => '導入後の改善',
+				'lead'  => '効果を確かめ、直しながら続けます。',
+				'steps' => array(
+					array( '効果測定', '<path d="M6 43H58" stroke="#A9BCE0" stroke-width="2"/><rect x="10" y="7" width="10" height="35" rx="1.5" fill="#A9BCE0"/><rect x="27" y="19" width="10" height="23" rx="1.5" fill="#5B84C9"/><rect x="44" y="30" width="10" height="12" rx="1.5" fill="#0F2961"/>' ),
+					array( '例外業務フローの反映', '<path d="M16 13H48" fill="none" stroke="#A9BCE0" stroke-width="2"/><path d="M32 13V36H44" fill="none" stroke="#0F2961" stroke-width="2" stroke-dasharray="3 3"/><rect x="4" y="7" width="16" height="12" rx="2" fill="#A9BCE0"/><rect x="44" y="7" width="16" height="12" rx="2" fill="#A9BCE0"/><rect x="44" y="30" width="16" height="12" rx="2" fill="#0F2961"/><path d="M52 33v6M49 36h6" stroke="#FFFFFF" stroke-width="1.6"/>' ),
+					array( '安定運用サポート', '<path d="M47.6 15A18 18 0 1 0 50 24" fill="none" stroke="#A9BCE0" stroke-width="2.5"/><path d="M41 15.5H49V7.5" fill="none" stroke="#A9BCE0" stroke-width="2.5"/><circle cx="32" cy="24" r="10" fill="#1F7A4D"/><path d="M27.5 24.2l3.2 3.2 5.8-6.2" fill="none" stroke="#FFFFFF" stroke-width="2"/>' ),
+				),
+			);
+			$render_about = function ( $card ) {
+				?>
+				<div class="lp-about-card">
+					<p style="margin:0 0 6px; font-size:clamp(15px,4.2vw,18px); font-weight:700"><?php echo htmlspecialchars( $card['title'], ENT_QUOTES ); ?></p>
+					<p class="lp-about-lead" style="margin:0 0 18px; font-size:clamp(12.5px,3.4vw,14px); line-height:1.8; color:#5A6376"><?php echo htmlspecialchars( $card['lead'], ENT_QUOTES ); ?></p>
+					<ol class="lp-about-steps">
+						<?php foreach ( $card['steps'] as $i => $step ) : ?>
+							<li>
+								<span class="lp-about-label"><span class="lp-about-num"><?php echo $i + 1; ?></span><?php echo htmlspecialchars( $step[0], ENT_QUOTES ); ?></span>
+								<svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" focusable="false"><?php echo $step[1]; ?></svg>
+							</li>
+						<?php endforeach; ?>
+					</ol>
 				</div>
+				<?php
+			};
+			?>
+			<div class="lp-about">
+
+				<?php $render_about( $about_before ); ?>
+				<span class="lp-about-arrow" aria-hidden="true"></span>
 
 				<!-- AI自動化アプリ -->
-				<div style="border-radius:10px; box-shadow:inset 0 0 0 1px #C9D6EE; padding:clamp(20px,4.5vw,28px); background:#FFFFFF">
+				<div class="lp-about-card">
 					<p style="margin:0 0 6px; font-size:clamp(15px,4.2vw,18px); font-weight:700">AI自動化アプリ</p>
-					<p style="margin:0 0 18px; font-size:clamp(12.5px,3.4vw,14px); line-height:1.8; color:#5A6376">決めた手順どおりに、毎回自動で実行します。</p>
+					<p class="lp-about-lead" style="margin:0 0 18px; font-size:clamp(12.5px,3.4vw,14px); line-height:1.8; color:#5A6376">決めた手順どおりに、毎回自動で実行します。</p>
 					<div style="border-radius:8px; background:#FFFFFF; box-shadow:inset 0 0 0 1px #DFE7F3; padding:14px; overflow:hidden; display:flex; flex-direction:column; gap:0">
 						<div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:6px; background:#EDF3FC; box-shadow:inset 0 0 0 1px #DFE7F3">
 							<span style="flex:1 1 0; min-width:0; font-size:11.5px; line-height:1.6; color:#333333">銀行の入金明細が届いたら</span>
@@ -414,6 +428,9 @@ $lp_corp = array(
 						<p style="margin:14px 0 0; font-size:11px; line-height:1.6; color:#79839A; animation:mockIn 6s ease-out infinite; animation-delay:2.5s">実行完了</p>
 					</div>
 				</div>
+
+				<span class="lp-about-arrow" aria-hidden="true"></span>
+				<?php $render_about( $about_after ); ?>
 
 			</div>
 		</div>
