@@ -285,26 +285,11 @@ row-gap: 0;
 
 **見出し（h2、中央寄せ）**：`価格`
 
-**Layout（重要）**：2枚を subgrid で揃える（`max-width:760px`、中央寄せ）。
-```
-親: display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,280px),1fr));
-    grid-template-rows: auto auto; gap: clamp(16px,3vw,24px); align-items:stretch;
-各カード: display:grid; grid-row: span 2; grid-template-rows: subgrid;
-```
-カードは行1＝ヘッダー部（プラン名・価格・注記）、行2＝機能リスト。これにより**罫線の位置が2枚で一致する**（無料プランには注記行が無いため、subgrid なしだと段差ができる）。
+**Layout**：1プランだけを中央に置く（`max-width:480px`）。`border-radius:14px; padding: clamp(26px,5vw,36px) clamp(22px,4.4vw,32px); box-shadow: inset 0 0 0 2px #0F2961, 0 10px 26px rgba(15,41,97,0.12)`
 
-カード共通：`border-radius:14px; padding: clamp(26px,5vw,36px) clamp(22px,4.4vw,32px)`
-- 通常：`box-shadow: inset 0 0 0 1px #D3DDEC, 0 6px 18px rgba(15,41,97,0.05)`
-- 強調（AI自動化）：`box-shadow: inset 0 0 0 2px #0F2961, 0 10px 26px rgba(15,41,97,0.12)`
-
-ヘッダー部：プラン名（`clamp(13px,3.4vw,15px)/700`、`letter-spacing:0.1em`、中央寄せ）／価格（`clamp(30px,7.6vw,42px)/900`、中央寄せ）／注記 `税抜／月額／3ヶ月契約`（`clamp(12px,3.2vw,13.5px)`、`#79839A`、中央寄せ）
-
-機能リスト：`border-top:1px solid #DFE7F3; padding-top:clamp(20px,4.2vw,28px); display:flex; flex-direction:column; gap:14px`。各項目は `19px` の丸チェック（通常＝背景 `#DCE8FA`・文字 `#0F2961`／強調カード＝背景 `#0F2961`・文字 `#FFFFFF`）＋テキスト（`clamp(13.5px,3.7vw,15.5px)`）。末尾に `など`（`#79839A`、左に `29px` インデント）
-
-| プラン | 価格 | 注記 | 項目 |
-|---|---|---|---|
-| 活用診断 | 無料 | なし | AIによる業務ヒアリング／AIオペレーターによる操作デモ／かんたんAI活用診断／など |
-| **AI自動化**（強調・プラン名は `#0F2961`） | ¥200,000〜 | あり | AI自動化アプリ／AIオペレーター（5時間〜）／自動化改善サービス／専任担当者メールサポート／など |
+- プラン名 `AI自動化`（`#0F2961`）
+- 価格 `1業務 100,000円〜`（`clamp(30px,7.6vw,42px)/900`、`1業務` は `0.5em/700`）。月額・契約期間などの注記は付けない
+- 項目：AI自動化アプリ／AIオペレーター（5時間〜）／自動化改善サービス／専任担当者メールサポート／など（丸チェックは背景 `#0F2961`・文字 `#FFFFFF`）
 
 注記（中央寄せ、`clamp(13.5px,3.7vw,16px)/700`）：`※初期導入費用（AI自動化アプリ設計）が別途かかります。個別のお見積となります。`
 

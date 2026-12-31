@@ -142,22 +142,12 @@ $lp_flow = array(
 	array( 'サービス利用開始', '普段の仕事の中で、そのままお使いいただけます。', true ),
 );
 
-/* 06-25 価格（$highlight はAI自動化のみ） */
-$lp_plans = array(
-	array(
-		'name'      => '活用診断',
-		'price'     => '無料',
-		'note'      => '',
-		'highlight' => false,
-		'items'     => array( 'AIによる業務ヒアリング', 'AIオペレーターによる操作デモ', 'かんたんAI活用診断' ),
-	),
-	array(
-		'name'      => 'AI自動化',
-		'price'     => '¥200,000〜',
-		'note'      => '税抜／月額／3ヶ月契約',
-		'highlight' => true,
-		'items'     => array( 'AI自動化アプリ', 'AIオペレーター（5時間〜）', '自動化改善サービス', '専任担当者メールサポート' ),
-	),
+/* 06-25 価格（1業務あたりの1プランだけ） */
+$lp_price = array(
+	'name'  => 'AI自動化',
+	'unit'  => '1業務',
+	'price' => '100,000円〜',
+	'items' => array( 'AI自動化アプリ', 'AIオペレーター（5時間〜）', '自動化改善サービス', '専任担当者メールサポート' ),
 );
 
 /* 06-3 よくある質問 */
@@ -663,31 +653,20 @@ $lp_corp = array(
 
 	<!-- ============================================================
 	     06-25 価格
-	     subgrid でヘッダー部／機能リストの境界を2枚で揃える
-	     （無料プランには注記行が無いので、subgrid なしだと段差ができる）
 	     ============================================================ -->
 	<section style="background:#FFFFFF">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
 			<h2 style="margin:0 0 clamp(32px,7vw,56px); <?php echo $s_h2; ?>">価格</h2>
 
-			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); grid-template-rows:auto auto; gap:clamp(16px,3vw,24px); align-items:stretch; max-width:760px; margin:0 auto">
-				<?php foreach ( $lp_plans as $plan ) : ?>
-					<div style="background:#FFFFFF; box-shadow:<?php echo $plan['highlight'] ? 'inset 0 0 0 2px #0F2961, 0 10px 26px rgba(15,41,97,0.12)' : 'inset 0 0 0 1px #D3DDEC, 0 6px 18px rgba(15,41,97,0.05)'; ?>; border-radius:14px; padding:clamp(26px,5vw,36px) clamp(22px,4.4vw,32px); display:grid; grid-row:span 2; grid-template-rows:subgrid">
-						<div>
-							<p style="margin:0 0 16px; font-size:clamp(13px,3.4vw,15px); font-weight:700; letter-spacing:0.1em; text-align:center; color:<?php echo $plan['highlight'] ? '#0F2961' : '#333333'; ?>"><?php echo htmlspecialchars( $plan['name'], ENT_QUOTES ); ?></p>
-							<p style="margin:0 0 <?php echo '' === $plan['note'] ? 'clamp(22px,4.4vw,30px)' : '12px'; ?>; font-size:clamp(30px,7.6vw,42px); font-weight:900; line-height:1.2; text-align:center"><?php echo htmlspecialchars( $plan['price'], ENT_QUOTES ); ?></p>
-							<?php if ( '' !== $plan['note'] ) : ?>
-								<p style="margin:0 0 clamp(22px,4.4vw,30px); font-size:clamp(12px,3.2vw,13.5px); color:#79839A; text-align:center"><?php echo htmlspecialchars( $plan['note'], ENT_QUOTES ); ?></p>
-							<?php endif; ?>
-						</div>
-						<div style="border-top:1px solid #DFE7F3; padding-top:clamp(20px,4.2vw,28px); display:flex; flex-direction:column; gap:14px">
-							<?php foreach ( $plan['items'] as $item ) : ?>
-								<p style="<?php echo $s_price_item; ?>"><span aria-hidden="true" style="<?php echo $s_price_check; ?>; <?php echo $plan['highlight'] ? 'background:#0F2961; color:#FFFFFF' : 'background:#DCE8FA; color:#0F2961'; ?>">✓</span><?php echo htmlspecialchars( $item, ENT_QUOTES ); ?></p>
-							<?php endforeach; ?>
-							<p style="margin:0 0 0 29px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.7; color:#79839A">など</p>
-						</div>
-					</div>
-				<?php endforeach; ?>
+			<div style="max-width:480px; margin:0 auto; background:#FFFFFF; box-shadow:inset 0 0 0 2px #0F2961, 0 10px 26px rgba(15,41,97,0.12); border-radius:14px; padding:clamp(26px,5vw,36px) clamp(22px,4.4vw,32px)">
+				<p style="margin:0 0 16px; font-size:clamp(13px,3.4vw,15px); font-weight:700; letter-spacing:0.1em; text-align:center; color:#0F2961"><?php echo htmlspecialchars( $lp_price['name'], ENT_QUOTES ); ?></p>
+				<p style="margin:0 0 clamp(22px,4.4vw,30px); font-size:clamp(30px,7.6vw,42px); font-weight:900; line-height:1.2; text-align:center; white-space:nowrap"><span style="font-size:0.5em; font-weight:700; margin-right:0.5em"><?php echo htmlspecialchars( $lp_price['unit'], ENT_QUOTES ); ?></span><?php echo htmlspecialchars( $lp_price['price'], ENT_QUOTES ); ?></p>
+				<div style="border-top:1px solid #DFE7F3; padding-top:clamp(20px,4.2vw,28px); display:flex; flex-direction:column; gap:14px">
+					<?php foreach ( $lp_price['items'] as $item ) : ?>
+						<p style="<?php echo $s_price_item; ?>"><span aria-hidden="true" style="<?php echo $s_price_check; ?>; background:#0F2961; color:#FFFFFF">✓</span><?php echo htmlspecialchars( $item, ENT_QUOTES ); ?></p>
+					<?php endforeach; ?>
+					<p style="margin:0 0 0 29px; font-size:clamp(13.5px,3.7vw,15.5px); line-height:1.7; color:#79839A">など</p>
+				</div>
 			</div>
 
 			<p style="margin:clamp(28px,6vw,44px) 0 0; font-size:clamp(13.5px,3.7vw,16px); font-weight:700; line-height:1.85; text-align:center">※初期導入費用（AI自動化アプリ設計）が別途かかります。個別のお見積となります。</p>
