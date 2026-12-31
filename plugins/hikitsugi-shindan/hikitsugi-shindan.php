@@ -88,7 +88,7 @@ add_shortcode( 'hikitsugi_shindan', function () {
 				<div class="hs-row hs-cost-total" hidden>
 					<label><span class="hs-cost-total-label">研修費用の合計（円）</span><input type="number" name="total" min="0" step="10000" value="500000" inputmode="numeric"></label>
 				</div>
-				<p class="hs-hint">かんたんAIの料金は、AIチャットが月5万円〜、AI自動化が月20万円〜です（初期導入費は別途お見積もり）。</p>
+				<p class="hs-hint">かんたんAIの料金は、AI自動化が月20万円〜です（税抜。初期導入費は別途お見積もり）。</p>
 			</fieldset>
 			<button type="submit" class="hs-button">使える補助金を調べる</button>
 		</form>

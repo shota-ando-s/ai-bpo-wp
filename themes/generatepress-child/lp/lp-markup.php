@@ -142,7 +142,7 @@ $lp_flow = array(
 	array( 'サービス利用開始', '普段の仕事の中で、そのままお使いいただけます。', true ),
 );
 
-/* 06-25 価格（$highlight はAIチャットのみ） */
+/* 06-25 価格（$highlight はAI自動化のみ） */
 $lp_plans = array(
 	array(
 		'name'      => '活用診断',
@@ -152,17 +152,10 @@ $lp_plans = array(
 		'items'     => array( 'AIによる業務ヒアリング', 'AIオペレーターによる操作デモ', 'かんたんAI活用診断' ),
 	),
 	array(
-		'name'      => 'AIチャット',
-		'price'     => '¥50,000〜',
-		'note'      => '税抜／月額／3ヶ月契約',
-		'highlight' => true,
-		'items'     => array( 'AIチャットボット', '業務データのAI化', '回答精度改善サービス', 'メールサポート' ),
-	),
-	array(
 		'name'      => 'AI自動化',
 		'price'     => '¥200,000〜',
 		'note'      => '税抜／月額／3ヶ月契約',
-		'highlight' => false,
+		'highlight' => true,
 		'items'     => array( 'AI自動化アプリ', 'AIオペレーター（5時間〜）', '自動化改善サービス', '専任担当者メールサポート' ),
 	),
 );
@@ -670,14 +663,14 @@ $lp_corp = array(
 
 	<!-- ============================================================
 	     06-25 価格
-	     subgrid でヘッダー部／機能リストの境界を3枚で揃える
+	     subgrid でヘッダー部／機能リストの境界を2枚で揃える
 	     （無料プランには注記行が無いので、subgrid なしだと段差ができる）
 	     ============================================================ -->
 	<section style="background:#FFFFFF">
 		<div style="max-width:1080px; margin:0 auto; padding:clamp(56px,11vw,112px) clamp(20px,5vw,40px)">
 			<h2 style="margin:0 0 clamp(32px,7vw,56px); <?php echo $s_h2; ?>">価格</h2>
 
-			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); grid-template-rows:auto auto; gap:clamp(16px,3vw,24px); align-items:stretch">
+			<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); grid-template-rows:auto auto; gap:clamp(16px,3vw,24px); align-items:stretch; max-width:760px; margin:0 auto">
 				<?php foreach ( $lp_plans as $plan ) : ?>
 					<div style="background:#FFFFFF; box-shadow:<?php echo $plan['highlight'] ? 'inset 0 0 0 2px #0F2961, 0 10px 26px rgba(15,41,97,0.12)' : 'inset 0 0 0 1px #D3DDEC, 0 6px 18px rgba(15,41,97,0.05)'; ?>; border-radius:14px; padding:clamp(26px,5vw,36px) clamp(22px,4.4vw,32px); display:grid; grid-row:span 2; grid-template-rows:subgrid">
 						<div>
@@ -697,7 +690,7 @@ $lp_corp = array(
 				<?php endforeach; ?>
 			</div>
 
-			<p style="margin:clamp(28px,6vw,44px) 0 0; font-size:clamp(13.5px,3.7vw,16px); font-weight:700; line-height:1.85; text-align:center">※初期導入費用（AIチャットセットアップ／AI自動化アプリ設計）が別途かかります。個別のお見積となります。</p>
+			<p style="margin:clamp(28px,6vw,44px) 0 0; font-size:clamp(13.5px,3.7vw,16px); font-weight:700; line-height:1.85; text-align:center">※初期導入費用（AI自動化アプリ設計）が別途かかります。個別のお見積となります。</p>
 		</div>
 	</section>
 
